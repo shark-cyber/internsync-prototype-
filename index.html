@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Screen — Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --canvas: #f1f1f0;
+    --screen: #161616;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Presentation canvas with labels ---- */
+  .stage {
+    position: relative;
+    width: 760px;
+    max-width: 96vw;
+    aspect-ratio: 1 / 1;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .label {
+    position: absolute;
+    font-size: 13.5px;
+    color: #4a4a4a;
+    letter-spacing: .2px;
+  }
+  .label.tl { top: 26px; left: 30px; }
+  .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; }
+  .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  /* ---- Phone ---- */
+  .phone {
+    position: relative;
+    width: 286px;
+    height: 604px;
+    background: #000;
+    border-radius: 46px;
+    padding: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 40px 70px -30px rgba(0,0,0,.45);
+  }
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--screen);
+    border-radius: 41px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+  }
+
+  /* ---- Photo background + legibility scrims ---- */
+  .bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: url("assets/bg2.webp") center / cover no-repeat;
+  }
+  .scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(to bottom,
+        rgba(10,10,12,.55) 0%,
+        rgba(10,10,12,.10) 16%,
+        rgba(10,10,12,0)   34%,
+        rgba(10,10,12,0)   55%,
+        rgba(10,10,12,.62) 80%,
+        rgba(10,10,12,.94) 100%);
+  }
+  .layer { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+
+  /* ---- Status bar ---- */
+  .statusbar {
+    height: 44px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px 0 28px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .3px;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* ---- Brand ---- */
+  .brand { display: flex; justify-content: center; margin-top: 2px; }
+  .brand img { height: 30px; width: auto; display: block; opacity: .95; }
+
+  /* ---- Intro (top) ---- */
+  .intro { text-align: center; margin-top: 26px; padding: 0 24px; }
+  .intro .title {
+    font-size: 36px; font-weight: 600; letter-spacing: -1.4px;
+    line-height: 1; color: #fff;
+    text-shadow: 0 1px 24px rgba(0,0,0,.35);
+  }
+  .intro .tagline {
+    margin-top: 12px;
+    font-size: 10px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,.72);
+  }
+
+  .spacer { flex: 1 1 auto; }
+
+  /* ---- Actions (bottom) ---- */
+  .actions { padding: 0 22px 24px; display: flex; flex-direction: column; align-items: center; }
+  .btn {
+    width: 100%; height: 52px; border-radius: 26px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .1px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; border: none;
+    transition: transform .12s ease, background .15s ease, filter .12s ease;
+  }
+  .btn:active { transform: scale(.985); }
+
+  .btn.primary { background: #fff; color: #0a0a0a; margin-bottom: 11px; }
+  .btn.primary:hover { filter: brightness(.94); }
+
+  .btn.glass {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .btn.glass:hover { background: rgba(255,255,255,.22); }
+  .btn.glass svg { margin-top: -2px; }
+
+  .legal {
+    margin-top: 16px; font-size: 9px; line-height: 1.5;
+    color: rgba(255,255,255,.55); text-align: center; max-width: 220px;
+  }
+  .legal a { color: rgba(255,255,255,.85); text-decoration: underline; }
+
+  .home-indicator {
+    position: absolute; z-index: 3; bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 112px; height: 5px; border-radius: 3px;
+    background: rgba(255,255,255,.85);
+  }
+
+  @media (max-width: 520px) {
+    .label { display: none; }
+    .stage { aspect-ratio: auto; }
+  }
+  /* backlit panel edges */
+  .card, .sheet, #ov-menu .menu, .s-card, .t-card, .panel, .detail {
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 16px 38px -22px rgba(0,0,0,.78);
+  }
+  /* clear glass buttons (no color, no highlight, shorter) */
+  .btn.primary, .btn.glass, .opt.primary, .opt.glass, .cta, .getstarted,
+  .visit, .d-visit, .btn-apply, .btn-save, .submit, .d-confirm, .login-btn {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    height: 44px !important;
+  }
+  .btn.primary:hover, .btn.glass:hover, .opt.primary:hover, .opt.glass:hover, .cta:hover,
+  .getstarted:hover, .visit:hover, .d-visit:hover, .btn-apply:hover, .btn-save:hover,
+  .submit:hover, .d-confirm:hover, .login-btn:hover {
+    background: rgba(255,255,255,.15) !important; filter: none !important;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Welcome Screen · Option 2</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <!-- Full-bleed photo background -->
+        <div class="bg"></div>
+        <div class="scrim"></div>
+
+        <div class="layer">
+          <!-- Status bar -->
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+                <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+                <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+                <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+                <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+              </svg>
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+                <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+                <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+                <circle cx="8" cy="10" r="1.1"/>
+              </svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+                <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+                <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+                <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Brand (transparent logo) -->
+          <div class="brand">
+            <img src="assets/logo-white.png" alt="InternSync" />
+          </div>
+
+          <!-- Intro -->
+          <div class="intro">
+            <h1 class="title">Welcome</h1>
+            <p class="tagline">Your journey starts here</p>
+          </div>
+
+          <div class="spacer"></div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <button class="btn primary" onclick="location.href='index-login.html'">Log in</button>
+            <button class="btn glass" onclick="location.href='index-signup.html'">Sign up</button>
+            <p class="legal">
+              By continuing you agree to our
+              <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

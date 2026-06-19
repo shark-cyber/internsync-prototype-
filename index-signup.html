@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --canvas: #f1f1f0; --screen: #121214; }
+
+  html, body { height: 100%; }
+  body {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--canvas);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; -webkit-font-smoothing: antialiased; color: #fff;
+  }
+
+  /* ---- Presentation canvas ---- */
+  .stage {
+    position: relative; width: 760px; max-width: 96vw; aspect-ratio: 1 / 1;
+    background: var(--canvas); display: flex; align-items: center; justify-content: center;
+  }
+  .label { position: absolute; font-size: 13.5px; color: #4a4a4a; letter-spacing: .2px; }
+  .label.tl { top: 26px; left: 30px; }
+  .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; }
+  .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  /* ---- Phone ---- */
+  .phone {
+    position: relative; width: 286px; height: 604px; background: #000;
+    border-radius: 46px; padding: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 40px 70px -30px rgba(0,0,0,.45);
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(80,80,90,.45), rgba(0,0,0,0) 60%),
+      var(--screen);
+    border-radius: 41px; overflow: hidden; display: flex; flex-direction: column;
+  }
+
+  /* ---- Status bar ---- */
+  .statusbar {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px 0 28px; font-size: 11.5px; font-weight: 600; letter-spacing: .3px;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* ---- Top: back + progress ---- */
+  .topbar { display: flex; align-items: center; gap: 14px; padding: 4px 22px 14px; }
+  .back {
+    width: 24px; height: 24px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: #fff;
+  }
+  .bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .bar-fill { height: 100%; width: 16%; background: #fff; border-radius: 2px; transition: width .35s ease; }
+  .skip {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55);
+    cursor: pointer; transition: color .15s ease;
+  }
+  .skip:hover { color: #fff; }
+
+  /* ---- Steps ---- */
+  .stepwrap { flex: 1 1 auto; position: relative; overflow-y: auto; }
+  .step { display: none; flex-direction: column; padding: 14px 24px 8px; height: 100%; }
+  .step.show { display: flex; }
+  .step h1 { font-size: 24.5px; font-weight: 700; letter-spacing: -.6px; line-height: 1.12; }
+  .step .sub { margin-top: 10px; font-size: 11.5px; line-height: 1.5; color: rgba(255,255,255,.55); }
+  .step .form { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+
+  .input {
+    width: 100%; height: 54px; border-radius: 14px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    color: #fff; font-size: 13.5px; padding: 0 16px; outline: none;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .input::placeholder { color: rgba(255,255,255,.4); }
+  .input:focus { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.09); }
+  .shake { animation: shake .35s; border-color: #ff6b6b !important; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  /* code boxes */
+  .code-row { display: flex; gap: 9px; }
+  .code-box {
+    width: 100%; height: 56px; text-align: center; font-size: 18px; font-weight: 600;
+    border-radius: 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    color: #fff; outline: none; transition: border-color .15s ease;
+  }
+  .code-box:focus { border-color: rgba(255,255,255,.55); }
+  .resend { margin-top: 16px; font-size: 11px; color: rgba(255,255,255,.5); }
+  .resend a { color: #fff; text-decoration: none; font-weight: 600; }
+
+  /* birthday selects */
+  .dob { display: flex; gap: 10px; }
+  .select {
+    flex: 1; height: 54px; border-radius: 14px; padding: 0 12px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    color: #fff; font-size: 12.5px; outline: none; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'><path d='M1 1l4 4 4-4' stroke='white' stroke-opacity='0.6' stroke-width='1.5'/></svg>");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  .select option { color: #111; }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+  .chip {
+    padding: 9px 15px; border-radius: 20px; cursor: pointer; user-select: none;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.18);
+    color: #fff; font-size: 11.5px; transition: all .12s ease;
+  }
+  .chip:hover { background: rgba(255,255,255,.12); }
+  .chip.sel { background: #fff; color: #111; border-color: #fff; }
+
+  .group-label { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase;
+    color: rgba(255,255,255,.45); margin: 22px 0 10px; }
+
+  /* ---- Plan step (premium paywall, purple glow) ---- */
+  #step-plan { align-items: center; text-align: center; padding-top: 6px;
+    background: radial-gradient(78% 46% at 50% 70%, rgba(139,92,246,.45), rgba(139,92,246,0) 70%); }
+  #step-plan h1 { font-size: 22.5px; }
+  #step-plan .sub { max-width: 235px; }
+
+  /* horizontal swipe carousel */
+  .plans {
+    display: flex; gap: 16px; margin-top: 30px; width: 100%;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 40px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan {
+    position: relative; flex: 0 0 150px; scroll-snap-align: center;
+    border-radius: 24px; padding: 26px 14px 20px; cursor: pointer; opacity: .5;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.14);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+  }
+  .plan.sel {
+    opacity: 1; background: #232327; border-color: #8b5cf6;
+    box-shadow: 0 0 40px rgba(139,92,246,.55); transform: scale(1.05);
+  }
+  .plan-name { font-size: 14.5px; font-weight: 700; letter-spacing: -.2px; }
+  .plan-price { font-size: 27px; font-weight: 800; letter-spacing: -1px; margin-top: 4px; }
+  .plan-price small { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: 0; }
+  .plan-desc { margin-top: 8px; font-size: 10.5px; line-height: 1.35; color: rgba(255,255,255,.62); }
+  .badge {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: #8b5cf6; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .4px;
+    padding: 3px 9px; border-radius: 10px;
+  }
+
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .15s ease; }
+  .dots span.on { background: #fff; }
+
+  .fineprint {
+    display: none; margin-top: 12px; padding: 0 6px; text-align: center;
+    font-size: 9px; line-height: 1.5; color: rgba(255,255,255,.45);
+  }
+  .fineprint a { color: rgba(255,255,255,.7); text-decoration: underline; }
+
+  /* footer cta */
+  .footer { padding: 10px 22px 22px; }
+  .cta {
+    width: 100%; height: 52px; border: none; border-radius: 26px; cursor: pointer;
+    background: #fff; color: #0a0a0a; font-size: 13.5px; font-weight: 700; letter-spacing: .1px;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .cta:hover { filter: brightness(.94); }
+  .cta:active { transform: scale(.985); }
+
+  /* done */
+  .done { display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; height: 100%; padding: 0 34px; }
+  .done.show { display: flex; }
+  .done h1 {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, sans-serif;
+    font-size: 24.5px; font-weight: 300; letter-spacing: -.4px; line-height: 1.12;
+  }
+  .done p {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, sans-serif;
+    margin-top: 13px; font-size: 11px; font-weight: 300; line-height: 1.6;
+    color: rgba(255,255,255,.6); margin-bottom: 28px;
+  }
+  .done .getstarted {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, sans-serif;
+    max-width: 220px; font-size: 12.5px; font-weight: 400; letter-spacing: .2px;
+  }
+
+  .home-indicator {
+    position: absolute; z-index: 3; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85);
+  }
+
+  @media (max-width: 520px) { .label { display: none; } .stage { aspect-ratio: auto; } }
+  /* backlit panel edges */
+  .card, .sheet, #ov-menu .menu, .s-card, .t-card, .panel, .detail {
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 16px 38px -22px rgba(0,0,0,.78);
+  }
+  /* clear glass buttons (no color, no highlight, shorter) */
+  .btn.primary, .btn.glass, .opt.primary, .opt.glass, .cta, .getstarted,
+  .visit, .d-visit, .btn-apply, .btn-save, .submit, .d-confirm, .login-btn {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    height: 44px !important;
+  }
+  .btn.primary:hover, .btn.glass:hover, .opt.primary:hover, .opt.glass:hover, .cta:hover,
+  .getstarted:hover, .visit:hover, .d-visit:hover, .btn-apply:hover, .btn-save:hover,
+  .submit:hover, .d-confirm:hover, .login-btn:hover {
+    background: rgba(255,255,255,.15) !important; filter: none !important;
+  }
+  /* premium payment (Payment Method) */
+  .pay-top { display: flex; align-items: center; gap: 10px; margin: 2px 0 18px; }
+  .pay-back { width: 30px; height: 30px; border-radius: 9px; cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+  .pay-top span { font-size: 16px; font-weight: 600; }
+  .pm { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; cursor: pointer; margin-bottom: 10px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); transition: border-color .15s, background .15s; }
+  .pm.sel { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
+  .pm-ic { width: 40px; height: 40px; border-radius: 11px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .pm-info { flex: 1; min-width: 0; } .pm-t { font-size: 14px; font-weight: 600; } .pm-s { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .pm-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); flex: 0 0 auto; position: relative; }
+  .pm-radio.on { border-color: #fff; } .pm-radio.on::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #fff; }
+  .card-fields { margin: 6px 0 16px; } .card-fields.hidden { display: none; }
+  .card-fields .field { margin-bottom: 11px; }
+  .card-fields .field:last-child { margin-bottom: 0; }
+  .pay-row { margin-bottom: 11px; }
+  .promo { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 14px; margin: 8px 0 18px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .promo input { flex: 1; background: none; border: none; outline: none; color: #fff; font-size: 13px; }
+  .promo input::placeholder { color: rgba(255,255,255,.45); }
+  .promo-apply { height: 34px; padding: 0 16px; border-radius: 10px; border: none; cursor: pointer; background: rgba(255,255,255,.16); color: #fff; font-size: 12.5px; font-weight: 600; }
+  .bd { margin-bottom: 16px; }
+  .bd-row { display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,.6); margin: 9px 0; }
+  .bd-row span:last-child { color: #fff; font-weight: 500; }
+  .bd-sep { height: 1px; background: rgba(255,255,255,.1); margin: 4px 0; }
+  .bd-row.total span { font-size: 15px; font-weight: 700; color: #fff; }
+  .pay-glass { width: 100%; height: 52px; border-radius: 26px; cursor: pointer; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.1); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 7px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .pay-row { display: flex; gap: 10px; } .pay-row .field { flex: 1; }
+  .pay-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10.5px; color: rgba(255,255,255,.42); margin-top: 12px; }
+  .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: #fff; margin: 0 auto; animation: spin360 .8s linear infinite; }
+  @keyframes spin360 { to { transform: rotate(360deg); } }
+  .pay-check { width: 64px; height: 64px; border-radius: 50%; margin: 4px auto 16px; display: flex; align-items: center; justify-content: center;
+    color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); }
+  /* overlay system */
+  .overlay { position: absolute; inset: 0; z-index: 30; display: flex; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .overlay .scrim { position: absolute; inset: 0; background: rgba(6,6,10,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; overflow-y: auto;
+    background: linear-gradient(to bottom, rgba(26,26,30,.96), rgba(14,14,16,.98));
+    border-top-left-radius: 28px; border-top-right-radius: 28px; border-top: 1px solid rgba(255,255,255,.1);
+    padding: 18px 22px 24px; transform: translateY(101%); transition: transform .32s cubic-bezier(.22,.61,.36,1); }
+  .overlay.open .sheet { transform: translateY(0); }
+  .grip { width: 38px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin: 0 auto 16px; }
+  .sheet h3 { font-size: 19px; font-weight: 600; letter-spacing: -.3px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Sign up · Option 2</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <!-- Status bar -->
+        <div class="statusbar">
+          <span>9:27</span>
+          <span class="icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+              <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+              <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+              <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+              <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+            </svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+              <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+              <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+              <circle cx="8" cy="10" r="1.1"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+              <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+              <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Back + progress -->
+        <div class="topbar">
+          <div class="back" id="back" title="Back">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M12 4l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+
+        <!-- Steps -->
+        <div class="stepwrap">
+
+          <!-- 1. Email -->
+          <div class="step show" id="step-email">
+            <h1>What's your email?</h1>
+            <p class="sub">We'll use this to secure your account and send you a verification code.</p>
+            <div class="form">
+              <input class="input" type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <!-- 2. Verification code -->
+          <div class="step" id="step-code">
+            <h1>Enter the code</h1>
+            <p class="sub">We sent a 6-digit code to <strong id="code-dest">your email</strong>.</p>
+            <div class="form">
+              <div class="code-row" id="code-row">
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+                <input class="code-box" maxlength="1" inputmode="numeric" />
+              </div>
+              <p class="resend">Didn't get it? <a href="#" id="resend">Resend code</a></p>
+            </div>
+          </div>
+
+          <!-- 3. First name -->
+          <div class="step" id="step-name">
+            <h1>What's your first name?</h1>
+            <p class="sub">This is how you'll appear across the app.</p>
+            <div class="form">
+              <input class="input" type="text" id="fname" placeholder="First name" autocomplete="given-name" />
+            </div>
+          </div>
+
+          <!-- 4. Birthday -->
+          <div class="step" id="step-birthday">
+            <h1>When's your birthday?</h1>
+            <p class="sub">You must be at least 16 to use the app. We won't show this publicly.</p>
+            <div class="form">
+              <div class="dob">
+                <select class="select" id="dob-m"><option value="">Month</option></select>
+                <select class="select" id="dob-d"><option value="">Day</option></select>
+                <select class="select" id="dob-y"><option value="">Year</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Interests -->
+          <div class="step" id="step-interests">
+            <h1>What are your career interests?</h1>
+            <p class="sub">Pick the fields you want to work in — we'll tailor opportunities to you.</p>
+            <div class="chips" id="interests"></div>
+          </div>
+
+          <!-- 6. Job settings -->
+          <div class="step" id="step-job">
+            <h1>Set up your work</h1>
+            <p class="sub">Tell us what you're looking for so we can match you.</p>
+            <div class="form">
+              <input class="input" type="text" id="role" placeholder="Desired role (e.g. Product Designer)" />
+              <input class="input" type="text" id="location" placeholder="Location (e.g. New York, NY)" />
+            </div>
+            <div class="group-label">Work mode</div>
+            <div class="chips" id="workmode" style="margin-top:0"></div>
+          </div>
+
+          <!-- 7. Choose plan (premium paywall) -->
+          <div class="step" id="step-plan">
+            <h1>Swipe without limits</h1>
+            <p class="sub">Unlimited swipes and applications — never hit a daily cap.</p>
+            <div class="plans" id="plans">
+              <div class="plan sel" data-plan="premium">
+                <span class="badge">BEST VALUE</span>
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">$8<small>/mo</small></div>
+                <div class="plan-desc">Unlimited swipes &amp; applications</div>
+              </div>
+              <div class="plan" data-plan="free">
+                <div class="plan-name">Free</div>
+                <div class="plan-price">$0</div>
+                <div class="plan-desc">20 day one,<br>then 5 each day</div>
+              </div>
+            </div>
+            <div class="dots" id="dots"><span class="on"></span><span></span></div>
+          </div>
+
+          <!-- Done -->
+          <div class="done" id="done">
+            <h1>You're all set<span id="done-name"></span>!</h1>
+            <p>Your profile is ready. Let's find opportunities made for you.</p>
+            <button class="cta getstarted" onclick="location.href='index-home.html?tour=1'">Get started</button>
+          </div>
+        </div>
+
+        <!-- Footer CTA -->
+        <div class="footer" id="footer">
+          <button class="cta" id="cta">Continue</button>
+          <p class="fineprint" id="fineprint">Recurring billing. Cancel anytime. By tapping Continue you agree to our <a href="#">Terms of Service</a>.</p>
+        </div>
+
+        <!-- Premium payment -->
+        <div class="overlay" id="ov-pay">
+          <div class="scrim" data-close></div>
+          <div class="sheet" style="max-height:92%">
+            <div class="grip"></div>
+            <div id="payMain">
+              <div class="pay-top">
+                <button class="pay-back" data-close><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12 4l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span>Payment Method</span>
+              </div>
+
+              <div class="pm" data-pm="apple">
+                <div class="pm-ic"><svg width="18" height="20" viewBox="0 0 15 17" fill="#000"><path d="M12.3 9c0-2 1.6-3 1.7-3a3.6 3.6 0 0 0-2.9-1.5c-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C2.3 4.5.8 6 .8 9c0 1 .4 2.3 1 3.6.8 1.6 1.7 3.2 3 3.2 1 0 1.4-.6 2.7-.6 1.3 0 1.6.6 2.7.6 1.3 0 2.1-1.4 2.9-3 .5-1 .8-2 .8-2.1-.1 0-2.3-.9-2.3-3.4ZM10.3 3.2C11 2.3 11.4 1.2 11.3 0c-1 0-2.2.7-2.9 1.5-.6.7-1.1 1.9-1 3 1.1.1 2.2-.6 2.9-1.3Z"/></svg></div>
+                <div class="pm-info"><div class="pm-t">Apple Pay</div><div class="pm-s">Fast, secure checkout</div></div>
+                <span class="pm-radio"></span>
+              </div>
+
+              <div class="pm sel" data-pm="card">
+                <div class="pm-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#635bff"/><rect x="2.5" y="8.3" width="19" height="3" fill="#0a0a14"/></svg></div>
+                <div class="pm-info"><div class="pm-t">Credit or debit card</div><div class="pm-s">Powered by Stripe</div></div>
+                <span class="pm-radio on"></span>
+              </div>
+
+              <div class="card-fields" id="cardFields">
+                <div class="field"><input class="input" id="pcard" placeholder="Card number" inputmode="numeric"></div>
+                <div class="pay-row">
+                  <div class="field"><input class="input" id="pexp" placeholder="MM / YY"></div>
+                  <div class="field"><input class="input" id="pcvc" placeholder="CVC" inputmode="numeric"></div>
+                </div>
+                <div class="field"><input class="input" id="pname" placeholder="Name on card"></div>
+              </div>
+
+              <div class="promo">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 7l6-3 8 4-6 9-8-4V7Z" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.2" fill="rgba(255,255,255,.5)"/></svg>
+                <input id="promo" placeholder="Promo code">
+                <button class="promo-apply" id="promoApply">Apply</button>
+              </div>
+
+              <div class="bd">
+                <div class="bd-row"><span>Premium · Monthly</span><span>$8.00</span></div>
+                <div class="bd-row" id="bdDisc" style="display:none"><span>Promo discount</span><span>−$2.00</span></div>
+                <div class="bd-row"><span>Tax</span><span>$0.64</span></div>
+                <div class="bd-sep"></div>
+                <div class="bd-row total"><span>Total</span><span id="payTotal">$8.64</span></div>
+              </div>
+
+              <button class="pay-glass" id="payNow">Pay $8.64</button>
+              <p class="pay-note"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.3"/></svg> Secured by Stripe · Cancel anytime</p>
+            </div>
+
+            <div id="payProc" style="display:none; text-align:center; padding:40px 0;">
+              <div class="spinner"></div>
+              <p style="margin-top:16px; color:rgba(255,255,255,.6); font-size:13px;">Processing payment…</p>
+            </div>
+            <div id="paySuccess" style="display:none; text-align:center; padding:20px 0;">
+              <div class="pay-check"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3 style="text-align:center;">You're Premium</h3>
+              <p style="margin-top:10px; color:rgba(255,255,255,.6); font-size:13px;">Unlimited swipes and applications are now unlocked.</p>
+              <button class="pay-glass" id="payDone" style="margin-top:20px;">Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const order = ['email','code','name','birthday','interests','job','plan'];
+  const labels = { email:'Continue', code:'Verify', name:'Continue', birthday:'Continue', interests:'Continue', job:'Continue', plan:'Continue' };
+  let idx = 0;
+  let plan = 'premium';
+
+  const $ = id => document.getElementById(id);
+
+  function render() {
+    order.forEach((s,i) => $('step-'+s).classList.toggle('show', i === idx));
+    $('done').classList.remove('show');
+    $('footer').style.display = 'block';
+    $('bar-fill').style.width = ((idx+1)/order.length*100) + '%';
+    $('cta').textContent = labels[order[idx]];
+    $('fineprint').style.display = order[idx] === 'plan' ? 'block' : 'none';
+    if (order[idx] === 'plan') setTimeout(syncPlan, 60);
+    const first = document.querySelector('#step-'+order[idx]+' .input, #step-'+order[idx]+' .code-box');
+    if (first) setTimeout(()=>first.focus(), 60);
+  }
+  function shake(el){ el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'), 360); }
+
+  function next() {
+    const s = order[idx];
+    if (s === 'email') {
+      const v = $('email').value.trim();
+      if (!/.+@.+\..+/.test(v)) return shake($('email'));
+      $('code-dest').textContent = v;
+    }
+    if (s === 'code') {
+      const code = [...document.querySelectorAll('#code-row .code-box')].map(b=>b.value).join('');
+      if (code.length < 6) return shake($('code-row'));
+    }
+    if (s === 'name') {
+      if (!$('fname').value.trim()) return shake($('fname'));
+      $('done-name').textContent = ', ' + $('fname').value.trim();
+    }
+    if (idx < order.length - 1) { idx++; render(); }
+    else if (order[idx] === 'plan' && plan === 'premium') openPay();
+    else showDone();
+  }
+  function prev() {
+    if (idx === 0) { location.href = 'index.html'; return; }
+    idx--; render();
+  }
+  function showDone() {
+    order.forEach(s => $('step-'+s).classList.remove('show'));
+    $('done').classList.add('show');
+    $('footer').style.display = 'none';
+    $('bar-fill').style.width = '100%';
+  }
+
+  $('cta').addEventListener('click', next);
+  $('back').addEventListener('click', prev);
+
+  // Code inputs: auto-advance + backspace
+  const boxes = [...document.querySelectorAll('#code-row .code-box')];
+  boxes.forEach((b,i) => {
+    b.addEventListener('input', () => { b.value = b.value.replace(/\D/g,''); if (b.value && i < boxes.length-1) boxes[i+1].focus(); });
+    b.addEventListener('keydown', e => { if (e.key === 'Backspace' && !b.value && i > 0) boxes[i-1].focus(); });
+  });
+
+  // Birthday selects
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  months.forEach((m,i)=> $('dob-m').insertAdjacentHTML('beforeend', `<option value="${i+1}">${m}</option>`));
+  for (let d=1; d<=31; d++) $('dob-d').insertAdjacentHTML('beforeend', `<option>${d}</option>`);
+  for (let y=2010; y>=1950; y--) $('dob-y').insertAdjacentHTML('beforeend', `<option>${y}</option>`);
+
+  // Career interests chips
+  const interests = ['Software','Engineering','Design','Product','Data & AI','Marketing','Finance','Consulting','Sales','Business','Healthcare','Education','Law','Media','Writing','Science','Architecture','Entrepreneurship'];
+  interests.forEach(t => $('interests').insertAdjacentHTML('beforeend', `<div class="chip">${t}</div>`));
+
+  // Work mode chips
+  ['Remote','Online','Hybrid'].forEach(t => $('workmode').insertAdjacentHTML('beforeend', `<div class="chip">${t}</div>`));
+
+  // Chip toggling (multi-select)
+  document.addEventListener('click', e => { if (e.target.classList.contains('chip')) e.target.classList.toggle('sel'); });
+
+  // Plan carousel — scroll or tap to choose; centered card is selected
+  const plansEl = document.getElementById('plans');
+  const dotsEl = document.getElementById('dots');
+  function syncPlan() {
+    const cards = [...plansEl.querySelectorAll('.plan')];
+    const mid = plansEl.getBoundingClientRect().left + plansEl.clientWidth / 2;
+    let best = null, bd = 1e9, bi = 0;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const d = Math.abs((r.left + r.width / 2) - mid);
+      if (d < bd) { bd = d; best = c; bi = i; }
+    });
+    cards.forEach(c => c.classList.toggle('sel', c === best));
+    [...dotsEl.children].forEach((d, i) => d.classList.toggle('on', i === bi));
+    if (best) plan = best.dataset.plan;
+  }
+  plansEl.addEventListener('scroll', () => { clearTimeout(window._ps); window._ps = setTimeout(syncPlan, 50); });
+  plansEl.addEventListener('click', e => {
+    const card = e.target.closest('.plan'); if (!card) return;
+    const c = card.getBoundingClientRect(), p = plansEl.getBoundingClientRect();
+    plansEl.scrollBy({ left: (c.left + c.width / 2) - (p.left + p.width / 2), behavior: 'smooth' });
+  });
+
+  // (preview helper) jump to a step via ?s=0..5
+  const _sp = new URLSearchParams(location.search);
+  if (_sp.has('s')) idx = Math.max(0, Math.min(order.length-1, parseInt(_sp.get('s')) || 0));
+
+  render();
+  if (_sp.has('done')) showDone();
+
+  // ---- premium payment (Payment Method) ----
+  let method = 'card', discount = 0;
+  function totalAmt() { return (8.00 - discount + 0.64); }
+  function updatePay() {
+    const t = totalAmt().toFixed(2);
+    $('payTotal').textContent = '$' + t;
+    $('payNow').textContent = method === 'apple' ? 'Pay with Apple Pay' : 'Pay $' + t;
+  }
+  function setMethod(m) {
+    method = m;
+    document.querySelectorAll('.pm').forEach(p => {
+      const on = p.dataset.pm === m;
+      p.classList.toggle('sel', on);
+      p.querySelector('.pm-radio').classList.toggle('on', on);
+    });
+    $('cardFields').classList.toggle('hidden', m !== 'card');
+    updatePay();
+  }
+  document.querySelectorAll('.pm').forEach(p => p.addEventListener('click', () => setMethod(p.dataset.pm)));
+  $('promoApply').addEventListener('click', () => {
+    if ($('promo').value.trim()) { discount = 2.00; $('bdDisc').style.display = 'flex'; updatePay(); }
+  });
+  function openPay() {
+    $('payMain').style.display = 'block'; $('payProc').style.display = 'none'; $('paySuccess').style.display = 'none';
+    setMethod('card'); $('ov-pay').classList.add('open');
+  }
+  function runPay() {
+    $('payMain').style.display = 'none'; $('payProc').style.display = 'block';
+    setTimeout(() => { $('payProc').style.display = 'none'; $('paySuccess').style.display = 'block'; }, 1600);
+  }
+  $('payNow').addEventListener('click', runPay);
+  $('payDone').addEventListener('click', () => { $('ov-pay').classList.remove('open'); showDone(); });
+</script>
+</body>
+</html>

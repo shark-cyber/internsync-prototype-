@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Screen — Design Concept</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --canvas: #f1f1f0;
+    --screen: #000000;
+    --muted: #8a8a8a;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Presentation canvas with labels ---- */
+  .stage {
+    position: relative;
+    width: 760px;
+    max-width: 96vw;
+    aspect-ratio: 1 / 1;
+    background: var(--canvas);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .label {
+    position: absolute;
+    font-size: 15px;
+    color: #4a4a4a;
+    letter-spacing: .2px;
+  }
+  .label.tl { top: 26px; left: 30px; }
+  .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; }
+  .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  /* ---- Phone ---- */
+  .phone {
+    position: relative;
+    width: 286px;
+    height: 604px;
+    background: #000;
+    border-radius: 46px;
+    padding: 5px;
+    box-shadow:
+      0 1px 1px rgba(0,0,0,.18),
+      0 40px 70px -30px rgba(0,0,0,.45);
+  }
+
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--screen);
+    border-radius: 41px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+  }
+
+  /* ---- Status bar ---- */
+  .statusbar {
+    height: 44px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px 0 28px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* ---- Profile avatar ---- */
+  .avatar {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    margin: -22px 0 -26px;
+  }
+  .avatar .circle {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar .mark {
+    height: 96px;       /* full square; glyph reads ~34px, black padding blends in */
+    width: auto;
+    display: block;
+  }
+
+  /* ---- Particle art ---- */
+  .art {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .art canvas { display: block; filter: blur(5px) saturate(1.15); }
+
+  /* ---- Content ---- */
+  .content {
+    flex: 0 0 auto;
+    padding: 0 22px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 26px;
+    letter-spacing: .1px;
+  }
+
+  .btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 26px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform .12s ease, filter .12s ease;
+    letter-spacing: .1px;
+  }
+  .btn:active { transform: scale(.985); }
+
+  .btn.phone-btn {
+    background: #fff;
+    color: #0a0a0a;
+    margin-bottom: 11px;
+  }
+  .btn.phone-btn:hover { filter: brightness(.95); }
+
+  .btn.apple-btn {
+    background: #232323;
+    color: #fff;
+  }
+  .btn.apple-btn:hover { filter: brightness(1.18); }
+  .btn.apple-btn svg { margin-top: -2px; }
+
+  .legal {
+    margin-top: 20px;
+    font-size: 10px;
+    line-height: 1.55;
+    color: #6f6f6f;
+    text-align: center;
+    max-width: 215px;
+  }
+  .legal a { color: #cfcfcf; text-decoration: underline; }
+
+  /* ---- Home indicator ---- */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 112px; height: 5px;
+    border-radius: 3px;
+    background: rgba(255,255,255,.85);
+  }
+
+  @media (max-width: 520px) {
+    .label { display: none; }
+    .stage { aspect-ratio: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Welcome Screen</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <!-- Status bar -->
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="icons">
+            <!-- signal -->
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+              <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+              <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+              <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+              <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+            </svg>
+            <!-- wifi -->
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+              <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+              <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+              <circle cx="8" cy="10" r="1.1"/>
+            </svg>
+            <!-- battery -->
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+              <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+              <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Brand monogram (InternSync logo) -->
+        <div class="avatar">
+          <div class="circle">
+            <img class="mark" src="assets/logo.png" alt="InternSync" />
+          </div>
+        </div>
+
+        <!-- Particle art -->
+        <div class="art">
+          <canvas id="particles" width="220" height="200"></canvas>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+          <h1 class="title">Welcome</h1>
+          <p class="subtitle">Your journey starts from here</p>
+
+          <button class="btn phone-btn">Continue with Phone</button>
+
+          <button class="btn apple-btn">
+            <svg width="15" height="17" viewBox="0 0 15 17" fill="#fff">
+              <path d="M12.3 9c0-2 1.6-3 1.7-3a3.6 3.6 0 0 0-2.9-1.5c-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C2.3 4.5.8 6 .8 9c0 1 .4 2.3 1 3.6.8 1.6 1.7 3.2 3 3.2 1 0 1.4-.6 2.7-.6 1.3 0 1.6.6 2.7.6 1.3 0 2.1-1.4 2.9-3 .5-1 .8-2 .8-2.1-.1 0-2.3-.9-2.3-3.4ZM10.3 3.2C11 2.3 11.4 1.2 11.3 0c-1 0-2.2.7-2.9 1.5-.6.7-1.1 1.9-1 3 1.1.1 2.2-.6 2.9-1.3Z"/>
+            </svg>
+            Continue with Apple
+          </button>
+
+          <p class="legal">
+            By pressing on "Continue with..." you agree
+            to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </p>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Flowing colour-motion graphic — vibrant gradient blobs that drift on
+  // their own orbits while the whole palette rotates hue over time.
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+
+  // Hi-DPI setup with a logical 220 x 200 drawing space.
+  const W = 220, H = 200;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(DPR, DPR);
+
+  // Each colour point drifts on a slow sine/cosine orbit.
+  const blobs = [
+    { hue: 285, bx: 0.32, by: 0.40, ax: 26, ay: 20, sx: 0.00021, sy: 0.00027, r: 95 },
+    { hue: 330, bx: 0.66, by: 0.34, ax: 30, ay: 24, sx: 0.00026, sy: 0.00019, r: 90 },
+    { hue: 22,  bx: 0.58, by: 0.68, ax: 28, ay: 26, sx: 0.00018, sy: 0.00029, r: 100 },
+    { hue: 205, bx: 0.36, by: 0.64, ax: 24, ay: 22, sx: 0.00030, sy: 0.00016, r: 92 },
+    { hue: 165, bx: 0.50, by: 0.50, ax: 20, ay: 18, sx: 0.00023, sy: 0.00024, r: 82 },
+  ];
+
+  // Rounded-rect window the colour lives inside.
+  const BW = 150, BH = 138, RAD = 30;
+  const ox = (W - BW) / 2, oy = (H - BH) / 2;
+  function windowPath() {
+    ctx.beginPath();
+    ctx.moveTo(ox + RAD, oy);
+    ctx.arcTo(ox + BW, oy, ox + BW, oy + BH, RAD);
+    ctx.arcTo(ox + BW, oy + BH, ox, oy + BH, RAD);
+    ctx.arcTo(ox, oy + BH, ox, oy, RAD);
+    ctx.arcTo(ox, oy, ox + BW, oy, RAD);
+    ctx.closePath();
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    windowPath();
+    ctx.clip();
+
+    // Dark base keeps 'screen' blending rich instead of washing to white.
+    ctx.fillStyle = '#0b0b0f';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'screen';
+    const hueShift = (t * 0.012) % 360;
+    for (const b of blobs) {
+      const x = b.bx * W + Math.sin(t * b.sx) * b.ax;
+      const y = b.by * H + Math.cos(t * b.sy) * b.ay;
+      const hue = (b.hue + hueShift) % 360;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+      g.addColorStop(0,    `hsla(${hue}, 95%, 62%, 0.95)`);
+      g.addColorStop(0.45, `hsla(${hue}, 90%, 56%, 0.40)`);
+      g.addColorStop(1,    `hsla(${hue}, 90%, 50%, 0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

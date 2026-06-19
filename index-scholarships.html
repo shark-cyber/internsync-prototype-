@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships — Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --canvas: #f1f1f0;
+    --font: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --purple: #3b82f6;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background: var(--canvas);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; -webkit-font-smoothing: antialiased; color: #fff;
+  }
+
+  /* ---- Presentation canvas ---- */
+  .stage {
+    position: relative; width: 760px; max-width: 96vw; aspect-ratio: 1 / 1;
+    background: var(--canvas); display: flex; align-items: center; justify-content: center;
+  }
+  .label { position: absolute; font-size: 13.5px; color: #4a4a4a; letter-spacing: .2px; }
+  .label.tl { top: 26px; left: 30px; }
+  .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; }
+  .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  /* ---- Phone ---- */
+  .phone {
+    position: relative; width: 286px; height: 604px; background: #000;
+    border-radius: 46px; padding: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 40px 70px -30px rgba(0,0,0,.45);
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 41px; overflow: hidden; display: flex; flex-direction: column;
+    background: radial-gradient(60% 30% at 50% 0%, rgba(255,255,255,.05), transparent 70%), #0b0b0d;
+  }
+
+  /* ---- Status bar ---- */
+  .statusbar {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px 0 28px; font-size: 11.5px; font-weight: 600; letter-spacing: .3px;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* ---- Header ---- */
+  .header { display: flex; align-items: center; gap: 9px; padding: 4px 16px 12px; }
+  .iconbtn {
+    width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    transition: background .15s ease;
+  }
+  .iconbtn:hover { background: rgba(255,255,255,.14); }
+  .iconbtn .dot { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%;
+    background: #f43f5e; border: 1.5px solid #0c0b11; }
+  .greet { display: flex; flex-direction: column; line-height: 1.2; margin-left: 2px; }
+  .greet span { font-size: 10px; color: rgba(255,255,255,.5); }
+  .greet strong { font-size: 13.5px; font-weight: 600; letter-spacing: -.2px; }
+  .spacer { margin-left: auto; }
+
+  /* ---- Card ---- */
+  .deck { flex: 1 1 auto; position: relative; padding: 2px 16px 6px; }
+  .card {
+    position: absolute; inset: 2px 16px 6px; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 24px 50px -22px rgba(59,130,246,.4), 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .card-img { position: absolute; inset: 0; background: #1a1a22 center / cover no-repeat; background-image: url("assets/scholarship1.jpg"); }
+  .card-scrim { position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,8,.96) 0%, rgba(5,5,8,.85) 26%, rgba(5,5,8,.30) 52%, rgba(5,5,8,0) 72%); }
+  .card-filter {
+    position: absolute; top: 14px; left: 16px; width: 36px; height: 36px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; z-index: 5;
+    background: rgba(18,18,26,.38); border: 1px solid rgba(255,255,255,.28);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .15s ease;
+  }
+  .card-filter:hover { background: rgba(20,34,60,.55); }
+  .tag {
+    position: absolute; top: 18px; right: 16px; font-size: 10px; font-weight: 600;
+    padding: 6px 12px; border-radius: 20px; color: #fff;
+    background: rgba(59,130,246,.5); border: 1px solid rgba(147,197,253,.5);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .card-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 22px; }
+  .card-body h2 { font-size: 21.5px; font-weight: 600; letter-spacing: -.5px; line-height: 1.1; }
+  .meta { margin-top: 8px; font-size: 11.5px; color: rgba(255,255,255,.78); }
+  .pay { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #bcd4ff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .chips span {
+    font-size: 10px; font-weight: 500; padding: 5px 11px; border-radius: 14px; color: #fff;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16);
+  }
+  .desc {
+    margin-top: 12px; font-size: 10.5px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.62);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  /* ---- Action buttons ---- */
+  .actions { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 12px 0 14px; }
+  .act { border: none; cursor: pointer; border-radius: 50%; color: #fff;
+    display: flex; align-items: center; justify-content: center; transition: transform .12s ease, filter .12s ease; }
+  .act:active { transform: scale(.92); }
+  .act:hover { filter: brightness(1.07); }
+  .act.reject { width: 54px; height: 54px; background: #ef4444; box-shadow: 0 10px 24px -8px rgba(239,68,68,.8); }
+  .act.info   { width: 46px; height: 46px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+  .act.apply  { width: 60px; height: 60px; background: #22c55e; box-shadow: 0 10px 26px -8px rgba(34,197,94,.85); }
+
+  .home-indicator {
+    position: absolute; z-index: 40; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85);
+  }
+
+  /* ====== Overlays (blurred panels) ====== */
+  .overlay { position: absolute; inset: 0; z-index: 30; display: flex; opacity: 0; pointer-events: none;
+    transition: opacity .3s ease; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .overlay .scrim { position: absolute; inset: 0; background: rgba(6,6,10,.45);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+  /* bottom sheet */
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; overflow-y: auto;
+    background: linear-gradient(to bottom, rgba(28,26,36,.92), rgba(14,13,18,.96));
+    border-top-left-radius: 28px; border-top-right-radius: 28px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 18px 22px 24px; transform: translateY(101%); transition: transform .32s cubic-bezier(.22,.61,.36,1);
+  }
+  .overlay.open .sheet { transform: translateY(0); }
+  .grip { width: 38px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin: 0 auto 16px; }
+  .sheet h3 { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+
+  /* info panel content */
+  .info-tag { display: inline-block; margin-top: 12px; font-size: 10px; font-weight: 600;
+    padding: 5px 11px; border-radius: 14px; color: #bcd4ff; background: rgba(59,130,246,.22); border: 1px solid rgba(59,130,246,.4); }
+  .info-meta { margin-top: 12px; font-size: 11.5px; color: rgba(255,255,255,.7); }
+  .info-pay { margin-top: 2px; font-size: 14.5px; font-weight: 600; color: #bcd4ff; }
+  .info-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .info-chips span { font-size: 10px; font-weight: 500; padding: 5px 11px; border-radius: 14px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+  .info-h { margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .info-body { margin-top: 8px; font-size: 11.5px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.72); }
+  .visit {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 22px; width: 100%; height: 52px; border-radius: 26px; cursor: pointer; text-decoration: none;
+    background: var(--purple); color: #fff; font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 12px 28px -10px rgba(59,130,246,.8); transition: filter .12s ease;
+  }
+  .visit:hover { filter: brightness(1.08); }
+
+  /* filters */
+  .flabel { font-size: 11px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase;
+    color: rgba(255,255,255,.5); margin: 20px 0 9px; }
+  .finput { width: 100%; height: 46px; border-radius: 13px; padding: 0 14px; color: #fff; font-size: 12.5px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); outline: none; }
+  .finput::placeholder { color: rgba(255,255,255,.4); }
+  .fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fchip { font-size: 11px; padding: 8px 13px; border-radius: 18px; cursor: pointer; user-select: none;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.18); color: #fff; transition: all .12s ease; }
+  .fchip:hover { background: rgba(255,255,255,.12); }
+  .fchip.on { background: #fff; color: #111; border-color: #fff; }
+  .range-row { display: flex; justify-content: space-between; align-items: center; }
+  .range-val { font-size: 11.5px; font-weight: 600; color: #bcd4ff; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.18); margin-top: 12px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--purple); cursor: pointer; box-shadow: 0 2px 8px rgba(59,130,246,.6); }
+  .filter-actions { display: flex; gap: 10px; margin-top: 26px; }
+  .btn-reset { flex: 0 0 auto; padding: 0 20px; height: 50px; border-radius: 25px; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 12.5px; font-weight: 600; }
+  .btn-apply { flex: 1; height: 50px; border-radius: 25px; cursor: pointer; border: none;
+    background: var(--purple); color: #fff; font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 26px -10px rgba(59,130,246,.8); }
+
+  /* hamburger menu (clear frosted box, fade-in) */
+  #ov-menu .menu {
+    position: relative; z-index: 1; margin: auto; width: calc(100% - 38px); padding: 18px 14px;
+    background: rgba(40,40,46,.42);
+    -webkit-backdrop-filter: blur(34px) saturate(1.3); backdrop-filter: blur(34px) saturate(1.3);
+    border: 1px solid rgba(255,255,255,.16); border-radius: 26px;
+    box-shadow: 0 30px 60px -22px rgba(0,0,0,.6);
+    transform: translateY(14px); opacity: 0; transition: transform .34s ease .04s, opacity .34s ease .04s;
+  }
+  #ov-menu.open .menu { transform: translateY(0); opacity: 1; }
+  .menu-sec { font-size: 9.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+    color: rgba(255,255,255,.4); margin: 15px 8px 5px; }
+  .menu-sec:first-child { margin-top: 4px; }
+  .m-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 400; color: rgba(255,255,255,.92); cursor: pointer;
+    transition: background .15s ease;
+  }
+  .m-row:hover { background: rgba(255,255,255,.08); }
+  .m-row.active { background: rgba(255,255,255,.14); font-weight: 500; }
+  .m-row.account { font-weight: 500; }
+  .m-avatar {
+    width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 10px;
+    background: rgba(255,255,255,.18); color: #fff;
+  }
+
+  @media (max-width: 520px) { .label { display: none; } .stage { aspect-ratio: auto; } }
+  /* backlit panel edges */
+  .card, .sheet, #ov-menu .menu, .s-card, .t-card, .panel, .detail {
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 16px 38px -22px rgba(0,0,0,.78);
+  }
+  /* animated rainbow glow around the swipe card */
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --a: 360deg; } }
+  .deck { position: relative; }
+  .deck::after { content:""; position:absolute; inset:2px 16px 6px; border-radius:28px; z-index:0; pointer-events:none;
+    background: conic-gradient(from var(--a), #4e8265, #161618, #9a5757, #161618, #4e8265);
+    filter: blur(26px); opacity:.6; animation: spin 9s linear infinite; }
+  .deck::before { content:""; position:absolute; inset:2px 16px 6px; border-radius:28px; z-index:2; pointer-events:none; padding:2.5px;
+    background: conic-gradient(from var(--a), #4e8265, #161618, #9a5757, #161618, #4e8265);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+    animation: spin 9s linear infinite; }
+  .card { z-index: 1; }
+  /* clear glass buttons (no color, no highlight, shorter) */
+  .btn.primary, .btn.glass, .opt.primary, .opt.glass, .cta, .getstarted,
+  .visit, .d-visit, .btn-apply, .btn-save, .submit, .d-confirm, .login-btn {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    height: 44px !important;
+  }
+  .btn.primary:hover, .btn.glass:hover, .opt.primary:hover, .opt.glass:hover, .cta:hover,
+  .getstarted:hover, .visit:hover, .d-visit:hover, .btn-apply:hover, .btn-save:hover,
+  .submit:hover, .d-confirm:hover, .login-btn:hover {
+    background: rgba(255,255,255,.15) !important; filter: none !important;
+  }
+  .card { transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+  .swlabel { position: absolute; top: 62px; z-index: 6; padding: 5px 12px; border: 2px solid; border-radius: 10px;
+    font-size: 14px; font-weight: 700; letter-spacing: 1.5px; opacity: 0; transition: opacity .1s ease; }
+  .swlabel.save { left: 18px; color: #5fd08a; border-color: #5fd08a; transform: rotate(-11deg); }
+  .swlabel.pass { right: 18px; color: #f08585; border-color: #f08585; transform: rotate(11deg); }
+  .empty-deck { position: absolute; inset: 2px 16px 6px; border-radius: 28px; display: none;
+    flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+    color: #fff; font-size: 17px; font-weight: 600; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .empty-deck span { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); }
+  .toast { position: absolute; z-index: 25; bottom: 96px; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: rgba(20,20,24,.82); border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 12.5px; font-weight: 600;
+    padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity .2s ease, transform .2s ease;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Scholarships · Option 2</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <!-- Status bar -->
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+              <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+              <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+              <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+              <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+            </svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+              <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+              <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+              <circle cx="8" cy="10" r="1.1"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+              <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+              <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Header: hamburger · greeting · filter · bell -->
+        <div class="header">
+          <button class="iconbtn" id="menuBtn" title="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="iconbtn spacer" id="bellBtn" title="Notifications">
+            <span class="dot"></span>
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+              <path d="M5 8a5 5 0 0 1 10 0c0 5 2 6 2 6H3s2-1 2-6Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.5 17a1.7 1.7 0 0 0 3 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Swipe card -->
+        <div class="deck">
+          <div class="card" id="card">
+            <div class="card-img" id="cImg"></div>
+            <div class="card-scrim"></div>
+            <button class="card-filter" id="filterBtn" title="Filters">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><circle cx="6" cy="14" r="2.3" fill="#0c0c10"/><circle cx="12" cy="9" r="2.3" fill="#0c0c10"/><circle cx="18" cy="15" r="2.3" fill="#0c0c10"/></svg>
+            </button>
+            <span class="tag" id="cTag">Scholarship</span>
+            <div class="swlabel save" id="lblSave">SAVE</div>
+            <div class="swlabel pass" id="lblPass">PASS</div>
+            <div class="card-body">
+              <h2 id="cTitle">Global Leaders Scholarship</h2>
+              <div class="meta" id="cMeta">Gates Foundation · Open worldwide</div>
+              <div class="pay" id="cPay">$10,000 / year</div>
+              <div class="chips" id="cChips"><span>Merit-based</span><span>Undergraduate</span><span>Global</span></div>
+              <p class="desc" id="cDesc">A fully funded award for high-achieving students pursuing undergraduate study, covering tuition and an annual living stipend.</p>
+            </div>
+          </div>
+          <div class="empty-deck" id="emptyDeck">You're all caught up<span>Check back soon for new matches.</span></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button class="act reject" title="Pass">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="act info" id="infoBtn" title="More info">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="act apply" title="Apply">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- ===== Overlay: Info panel (blurred) ===== -->
+        <div class="overlay" id="ov-info">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="grip"></div>
+            <h3>Global Leaders Scholarship</h3>
+            <span class="info-tag">Scholarship</span>
+            <div class="info-meta">Gates Foundation · Open worldwide</div>
+            <div class="info-pay">$10,000 / year</div>
+            <div class="info-chips"><span>Merit-based</span><span>Undergraduate</span><span>Global</span></div>
+
+            <div class="info-h">About the scholarship</div>
+            <p class="info-body">The Global Leaders Scholarship supports outstanding students with a record of academic excellence and leadership. It covers full tuition plus an annual stipend for living costs, mentorship, and access to a global alumni network.</p>
+
+            <div class="info-h">Eligibility</div>
+            <p class="info-body">Open to undergraduate applicants worldwide with a strong academic record and demonstrated leadership. A personal essay and two references are required. Applications close July 30.</p>
+
+            <a class="visit" href="#" target="_blank" rel="noopener">
+              Visit website
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- ===== Overlay: Filters ===== -->
+        <div class="overlay" id="ov-filter">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="grip"></div>
+            <h3>Filters</h3>
+            <div class="flabel">Keyword</div>
+            <input class="finput" type="text" placeholder="Scholarship, field, provider…" />
+
+            <div class="flabel">Award type</div>
+            <div class="fchips" id="f-type">
+              <span class="fchip on">Merit-based</span><span class="fchip">Need-based</span>
+              <span class="fchip">Research</span><span class="fchip">Athletic</span>
+            </div>
+
+            <div class="flabel">Level</div>
+            <div class="fchips" id="f-level">
+              <span class="fchip">High school</span><span class="fchip">Undergraduate</span>
+              <span class="fchip">Graduate</span><span class="fchip">PhD</span>
+            </div>
+
+            <div class="flabel">Field of study</div>
+            <input class="finput" type="text" placeholder="e.g. Computer Science" />
+
+            <div class="flabel">Eligibility</div>
+            <input class="finput" type="text" placeholder="Country or Worldwide" />
+
+            <div class="flabel range-row"><span>Minimum award</span><span class="range-val" id="payVal">$5,000 / year</span></div>
+            <input type="range" id="payRange" min="0" max="50000" step="1000" value="5000" data-unit="/ year" />
+
+            <div class="flabel">Deadline</div>
+            <div class="fchips" id="f-date">
+              <span class="fchip on">Any time</span><span class="fchip">This month</span>
+              <span class="fchip">3 months</span><span class="fchip">6 months</span>
+            </div>
+
+            <div class="filter-actions">
+              <button class="btn-reset" id="resetFilters">Reset</button>
+              <button class="btn-apply" data-close>Apply filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Overlay: Hamburger menu (fade-in) ===== -->
+        <div class="overlay" id="ov-menu">
+          <div class="scrim" data-close></div>
+          <div class="menu">
+            <div class="menu-sec">Browse</div>
+            <div class="m-row" onclick="location.href='index-home.html'">Internships</div>
+            <div class="m-row active" onclick="location.href='index-scholarships.html'">Scholarships</div>
+            <div class="m-row" onclick="location.href='index-extracurriculars.html'">Extracurriculars</div>
+            <div class="menu-sec">Library</div>
+            <div class="m-row" onclick="location.href='index-saved.html'">Saved</div>
+            <div class="m-row" onclick="location.href='index-tracker.html'">Tracker</div>
+            <div class="menu-sec">Account</div>
+            <div class="m-row account" onclick="location.href='index-profile.html'"><span class="m-avatar">E</span>Emelyn Angga</div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const openOv = id => $(id).classList.add('open');
+  const closeOv = el => el.classList.remove('open');
+
+  $('menuBtn').addEventListener('click', () => openOv('ov-menu'));
+  $('filterBtn').addEventListener('click', () => openOv('ov-filter'));
+  $('infoBtn').addEventListener('click', () => openOv('ov-info'));
+
+  // close on scrim / any [data-close]
+  document.querySelectorAll('.overlay').forEach(o => {
+    o.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => closeOv(o)));
+  });
+
+  // filter chips (multi-select; single-select for date)
+  document.addEventListener('click', e => {
+    if (!e.target.classList.contains('fchip')) return;
+    const group = e.target.parentElement;
+    if (group.id === 'f-date') group.querySelectorAll('.fchip').forEach(c => c.classList.remove('on'));
+    e.target.classList.toggle('on');
+  });
+
+  // (preview helper) auto-open an overlay via ?open=menu|filter|info
+  const _o = new URLSearchParams(location.search).get('open');
+  if (_o) openOv('ov-' + _o);
+
+  // pay range (null-safe + unit-aware)
+  const pr = $('payRange'), pv = $('payVal');
+  function fmtPay(){ if (pr && pv) pv.textContent = '$' + (+pr.value).toLocaleString() + ' ' + (pr.dataset.unit || '/ mo'); }
+  if (pr) pr.addEventListener('input', fmtPay);
+
+  // reset
+  $('resetFilters').addEventListener('click', () => {
+    document.querySelectorAll('#ov-filter .fchip').forEach(c => c.classList.remove('on'));
+    document.querySelectorAll('#ov-filter .finput').forEach(i => i.value = '');
+    if (pr) { pr.value = pr.defaultValue; fmtPay(); }
+  });
+
+  /* ---- swipe deck: right = save, left = pass ---- */
+  const DATA = [
+    { tag:'Scholarship', title:'Global Leaders Scholarship', meta:'Gates Foundation · Worldwide', pay:'$10,000 / year', chips:['Merit-based','Undergraduate','Global'], desc:'A fully funded award for high-achieving undergraduates, covering tuition and an annual living stipend.', img:'assets/scholarship1.jpg' },
+    { tag:'Scholarship', title:'STEM Excellence Grant', meta:'NSF · United States', pay:'$7,500 / year', chips:['Merit-based','STEM','Research'], desc:'Supports undergraduates in STEM with funding, mentorship, and a research placement.', bg:'linear-gradient(150deg,#2b3a4a,#14181c)' },
+    { tag:'Scholarship', title:'Future Founders Fund', meta:'Kauffman · Remote', pay:'$5,000 / year', chips:['Need-based','Entrepreneurship'], desc:'For students building ventures — covers fees and connects you with founder mentors.', bg:'linear-gradient(150deg,#27384a,#13171c)' },
+  ];
+  let idx = 0;
+  const card = $('card');
+  function render() {
+    if (idx >= DATA.length) {
+      card.style.display = 'none'; $('emptyDeck').style.display = 'flex';
+      document.querySelector('.actions').style.visibility = 'hidden'; return;
+    }
+    const d = DATA[idx];
+    $('cImg').style.background = d.img ? `url("${d.img}") center / cover no-repeat` : d.bg;
+    $('cTag').textContent = d.tag; $('cTitle').textContent = d.title; $('cMeta').textContent = d.meta;
+    $('cPay').textContent = d.pay; $('cChips').innerHTML = d.chips.map(c => `<span>${c}</span>`).join('');
+    $('cDesc').textContent = d.desc;
+    card.style.transition = 'none'; card.style.transform = 'none';
+    requestAnimationFrame(() => { card.style.transition = 'transform .28s cubic-bezier(.22,.61,.36,1)'; });
+    $('lblSave').style.opacity = 0; $('lblPass').style.opacity = 0;
+  }
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 950); }
+  function decide(dir) {
+    card.style.transition = 'transform .35s ease';
+    card.style.transform = `translateX(${dir * 480}px) rotate(${dir * 22}deg)`;
+    toast(dir > 0 ? 'Saved ✓' : 'Passed');
+    setTimeout(() => { idx++; render(); }, 320);
+  }
+  let sx = 0, sy = 0, drag = false;
+  card.addEventListener('pointerdown', e => { if (e.target.closest('.card-filter')) return; drag = true; sx = e.clientX; sy = e.clientY; card.style.transition = 'none'; try { card.setPointerCapture(e.pointerId); } catch (_) {} });
+  card.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - sx, dy = e.clientY - sy; card.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx * 0.05}deg)`; $('lblSave').style.opacity = Math.max(0, Math.min(1, dx / 100)); $('lblPass').style.opacity = Math.max(0, Math.min(1, -dx / 100)); });
+  function endDrag(e) { if (!drag) return; drag = false; const dx = e.clientX - sx; if (dx > 105) decide(1); else if (dx < -105) decide(-1); else { card.style.transition = 'transform .25s ease'; card.style.transform = 'none'; $('lblSave').style.opacity = 0; $('lblPass').style.opacity = 0; } }
+  card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);
+  document.querySelector('.act.apply').addEventListener('click', () => decide(1));
+  document.querySelector('.act.reject').addEventListener('click', () => decide(-1));
+  const _ci = new URLSearchParams(location.search).get('card'); if (_ci) idx = +_ci;
+  render();
+
+</script>
+</body>
+</html>

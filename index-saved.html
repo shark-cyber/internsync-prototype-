@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved — Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --canvas: #f1f1f0;
+    --font: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font); background: var(--canvas);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; -webkit-font-smoothing: antialiased; color: #fff;
+  }
+
+  .stage { position: relative; width: 760px; max-width: 96vw; aspect-ratio: 1 / 1;
+    background: var(--canvas); display: flex; align-items: center; justify-content: center; }
+  .label { position: absolute; font-size: 13.5px; color: #4a4a4a; letter-spacing: .2px; }
+  .label.tl { top: 26px; left: 30px; } .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; } .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  .phone { position: relative; width: 286px; height: 604px; background: #000; border-radius: 46px; padding: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 40px 70px -30px rgba(0,0,0,.45); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 41px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: radial-gradient(60% 30% at 50% 0%, rgba(255,255,255,.05), transparent 70%), #0b0b0d; }
+
+  .statusbar { height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px 0 28px; font-size: 11.5px; font-weight: 600; letter-spacing: .3px; }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* header */
+  .header { display: flex; align-items: center; gap: 10px; padding: 4px 16px 10px; }
+  .iconbtn { width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); transition: background .15s ease; }
+  .iconbtn:hover { background: rgba(255,255,255,.14); }
+  .iconbtn .dot { position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%;
+    background: #f43f5e; border: 1.5px solid #0b0b0d; }
+  .htitle { font-size: 17px; font-weight: 600; letter-spacing: -.3px; }
+  .spacer { margin-left: auto; }
+
+  /* saved list */
+  .list { flex: 1 1 auto; overflow-y: auto; padding: 6px 16px 4px; }
+  .list::-webkit-scrollbar { display: none; }
+  .s-card { display: flex; align-items: center; gap: 12px; padding: 11px; border-radius: 20px; margin-bottom: 10px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); cursor: pointer;
+    transition: background .15s ease, transform .12s ease; }
+  .s-card:hover { background: rgba(255,255,255,.1); }
+  .s-card:active { transform: scale(.99); }
+  .s-thumb { width: 48px; height: 48px; border-radius: 14px; flex: 0 0 auto; object-fit: cover; background: #222; }
+  .s-letter { width: 48px; height: 48px; border-radius: 14px; flex: 0 0 auto; display: flex; align-items: center;
+    justify-content: center; font-size: 15.5px; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, #4b4b52, #2a2a30); }
+  .s-info { flex: 1; min-width: 0; }
+  .s-title { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-sub { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-book { width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; cursor: pointer; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); transition: all .15s ease; }
+  .s-book:hover { background: rgba(255,255,255,.2); }
+  .s-card.unsaved { opacity: .45; }
+  .s-card.unsaved .s-book { background: transparent; color: rgba(255,255,255,.4); }
+  .empty { text-align: center; color: rgba(255,255,255,.4); font-size: 11.5px; padding: 40px 0; display: none; }
+
+  /* bottom search + filter */
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes spin { to { --a: 360deg; } }
+  .bottombar { display: flex; align-items: center; gap: 9px; padding: 6px 24px 24px; }
+  .searchwrap { position: relative; flex: 1; border-radius: 21px; padding: 2px;
+    background: conic-gradient(from var(--a), #4e8265, #161618, #9a5757, #161618, #4e8265);
+    animation: spin 9s linear infinite; }
+  .searchwrap::after { content: ""; position: absolute; inset: -3px; border-radius: 23px; z-index: -1;
+    background: conic-gradient(from var(--a), #4e8265, #161618, #9a5757, #161618, #4e8265);
+    filter: blur(10px); opacity: .55; animation: spin 9s linear infinite; }
+  .search { height: 38px; border-radius: 19px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #0e0e12; }
+  .search svg { color: rgba(255,255,255,.55); flex: 0 0 auto; }
+  .search input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 11.5px; }
+  .search input::placeholder { color: rgba(255,255,255,.45); }
+  .filter-btn { width: 42px; height: 42px; border-radius: 14px; flex: 0 0 auto; cursor: pointer; color: #fff;
+    display: flex; align-items: center; justify-content: center; background: #0e0e12; border: 1px solid rgba(168,85,247,.45);
+    box-shadow: 0 0 14px -3px rgba(168,85,247,.7); transition: box-shadow .15s, background .15s; }
+  .filter-btn:hover { background: #16161c; box-shadow: 0 0 18px -2px rgba(168,85,247,.95); }
+
+  .home-indicator { position: absolute; z-index: 40; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85); }
+
+  /* overlays */
+  .overlay { position: absolute; inset: 0; z-index: 30; display: flex; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .overlay .scrim { position: absolute; inset: 0; background: rgba(6,6,10,.45);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; overflow-y: auto;
+    background: linear-gradient(to bottom, rgba(26,26,30,.95), rgba(14,14,16,.97));
+    border-top-left-radius: 28px; border-top-right-radius: 28px; border-top: 1px solid rgba(255,255,255,.1);
+    padding: 18px 22px 24px; transform: translateY(101%); transition: transform .32s cubic-bezier(.22,.61,.36,1); }
+  .overlay.open .sheet { transform: translateY(0); }
+  .grip { width: 38px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin: 0 auto 16px; }
+  .sheet h3 { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+  .flabel { font-size: 11px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 20px 0 9px; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fchip { font-size: 11px; padding: 8px 13px; border-radius: 18px; cursor: pointer; user-select: none;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.18); color: #fff; transition: all .12s ease; }
+  .fchip:hover { background: rgba(255,255,255,.12); }
+  .fchip.on { background: #fff; color: #111; border-color: #fff; }
+  .filter-actions { display: flex; gap: 10px; margin-top: 26px; }
+  .btn-reset { padding: 0 20px; height: 50px; border-radius: 25px; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 12.5px; font-weight: 600; }
+  .btn-apply { flex: 1; height: 50px; border-radius: 25px; cursor: pointer; border: none;
+    background: #fff; color: #111; font-size: 12.5px; font-weight: 600; }
+
+  /* saved detail */
+  .d-head2 { display: flex; gap: 13px; align-items: center; margin-top: 2px; }
+  .d-ic { width: 54px; height: 54px; border-radius: 15px; flex: 0 0 auto; object-fit: cover; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #4b4b52, #2a2a30); }
+  .d-head2 h2 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; line-height: 1.1; }
+  .d-type { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
+    color: rgba(255,255,255,.8); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+  .d-meta { margin-top: 14px; font-size: 11.5px; color: rgba(255,255,255,.7); }
+  .d-pay { margin-top: 3px; font-size: 13.5px; font-weight: 600; color: #fff; }
+  .d-h { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 20px 0 8px; }
+  .d-text { font-size: 11.5px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.72); }
+  .d-visit { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; width: 100%; height: 52px;
+    border-radius: 26px; cursor: pointer; text-decoration: none; background: #fff; color: #0a0a0a; font-size: 12.5px; font-weight: 600; }
+
+  /* clear-box menu */
+  #ov-menu .menu { position: relative; z-index: 1; margin: auto; width: calc(100% - 38px); padding: 18px 14px;
+    background: rgba(40,40,46,.42); -webkit-backdrop-filter: blur(34px) saturate(1.3); backdrop-filter: blur(34px) saturate(1.3);
+    border: 1px solid rgba(255,255,255,.16); border-radius: 26px; box-shadow: 0 30px 60px -22px rgba(0,0,0,.6);
+    transform: translateY(14px); opacity: 0; transition: transform .34s ease .04s, opacity .34s ease .04s; }
+  #ov-menu.open .menu { transform: translateY(0); opacity: 1; }
+  .menu-sec { font-size: 9.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.4); margin: 15px 8px 5px; }
+  .menu-sec:first-child { margin-top: 4px; }
+  .m-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 400; color: rgba(255,255,255,.92); cursor: pointer; transition: background .15s ease; }
+  .m-row:hover { background: rgba(255,255,255,.08); }
+  .m-row.active { background: rgba(255,255,255,.14); font-weight: 500; }
+  .m-row.account { font-weight: 500; }
+  .m-avatar { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center;
+    justify-content: center; font-weight: 600; font-size: 10px; background: rgba(255,255,255,.18); color: #fff; }
+
+  @media (max-width: 520px) { .label { display: none; } .stage { aspect-ratio: auto; } }
+  /* backlit panel edges */
+  .card, .sheet, #ov-menu .menu, .s-card, .t-card, .panel, .detail {
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 16px 38px -22px rgba(0,0,0,.78);
+  }
+  /* clear glass buttons (no color, no highlight, shorter) */
+  .btn.primary, .btn.glass, .opt.primary, .opt.glass, .cta, .getstarted,
+  .visit, .d-visit, .btn-apply, .btn-save, .submit, .d-confirm, .login-btn {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    height: 44px !important;
+  }
+  .btn.primary:hover, .btn.glass:hover, .opt.primary:hover, .opt.glass:hover, .cta:hover,
+  .getstarted:hover, .visit:hover, .d-visit:hover, .btn-apply:hover, .btn-save:hover,
+  .submit:hover, .d-confirm:hover, .login-btn:hover {
+    background: rgba(255,255,255,.15) !important; filter: none !important;
+  }
+  .notif-row { display: flex; gap: 11px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07); }
+  .notif-row:first-child { border-top: none; }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; margin-top: 5px; flex: 0 0 auto; }
+  .notif-row.read .notif-dot { background: rgba(255,255,255,.22); }
+  .notif-txt { flex: 1; min-width: 0; }
+  .notif-txt .nt { font-size: 13px; font-weight: 600; }
+  .notif-txt .ns { font-size: 11.5px; color: rgba(255,255,255,.55); margin-top: 2px; }
+  .notif-time { font-size: 10.5px; color: rgba(255,255,255,.4); flex: 0 0 auto; }
+  .notif-empty { text-align: center; color: rgba(255,255,255,.4); font-size: 12.5px; padding: 34px 0; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Saved · Option 2</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <!-- Status bar -->
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+              <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+              <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+              <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+              <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+            </svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+              <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+              <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+              <circle cx="8" cy="10" r="1.1"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+              <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+              <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Header (menu button left, normal) -->
+        <div class="header">
+          <button class="iconbtn" id="menuBtn" title="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <div class="htitle">Saved</div>
+          <button class="iconbtn spacer" id="bellBtn" title="Notifications">
+            <span class="dot"></span>
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+              <path d="M5 8a5 5 0 0 1 10 0c0 5 2 6 2 6H3s2-1 2-6Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.5 17a1.7 1.7 0 0 0 3 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Saved list -->
+        <div class="list" id="list">
+          <div class="s-card" data-cat="internship">
+            <img class="s-thumb" src="assets/job1.jpg" alt="">
+            <div class="s-info"><div class="s-title">Software Engineer Intern</div><div class="s-sub">Internship · Linear</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="s-card" data-cat="scholarship">
+            <img class="s-thumb" src="assets/scholarship1.jpg" alt="">
+            <div class="s-info"><div class="s-title">Global Leaders Scholarship</div><div class="s-sub">Scholarship · Gates Foundation</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="s-card" data-cat="extracurricular">
+            <img class="s-thumb" src="assets/extra1.jpg" alt="">
+            <div class="s-info"><div class="s-title">Robotics Club</div><div class="s-sub">Extracurricular · City College</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="s-card" data-cat="internship">
+            <div class="s-letter">F</div>
+            <div class="s-info"><div class="s-title">Product Design Intern</div><div class="s-sub">Internship · Figma</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="s-card" data-cat="scholarship">
+            <div class="s-letter">N</div>
+            <div class="s-info"><div class="s-title">STEM Excellence Grant</div><div class="s-sub">Scholarship · NSF</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="s-card" data-cat="extracurricular">
+            <div class="s-letter">D</div>
+            <div class="s-info"><div class="s-title">Debate Society</div><div class="s-sub">Extracurricular · City College</div></div>
+            <div class="s-book" title="Saved"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h8a1 1 0 0 1 1 1v11l-5-3-5 3V3a1 1 0 0 1 1-1Z"/></svg></div>
+          </div>
+
+          <div class="empty" id="empty">No saved opportunities match.</div>
+        </div>
+
+        <!-- Bottom: clear search bar + filter button -->
+        <div class="bottombar">
+          <div class="searchwrap">
+            <div class="search">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="search" type="text" placeholder="Search saved…" />
+            </div>
+          </div>
+          <button class="filter-btn" id="filterBtn" title="Filters">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><circle cx="6" cy="14" r="2.3" fill="#0e0e12"/><circle cx="12" cy="9" r="2.3" fill="#0e0e12"/><circle cx="18" cy="15" r="2.3" fill="#0e0e12"/></svg>
+          </button>
+        </div>
+
+        <!-- Filters overlay -->
+        <div class="overlay" id="ov-filter">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="grip"></div>
+            <h3>Filter saved</h3>
+            <div class="flabel">Category</div>
+            <div class="fchips" id="f-cat">
+              <span class="fchip" data-cat="internship">Internships</span>
+              <span class="fchip" data-cat="scholarship">Scholarships</span>
+              <span class="fchip" data-cat="extracurricular">Extracurriculars</span>
+            </div>
+            <div class="filter-actions">
+              <button class="btn-reset" id="resetFilters">Reset</button>
+              <button class="btn-apply" data-close>Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail overlay -->
+        <div class="overlay" id="ov-detail">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="grip"></div>
+            <div class="d-head2">
+              <div class="d-ic" id="dIc"></div>
+              <div><h2 id="dTitle">—</h2><span class="d-type" id="dType">—</span></div>
+            </div>
+            <div class="d-meta" id="dMeta">—</div>
+            <div class="d-pay" id="dPay">—</div>
+            <div class="d-h">About</div>
+            <p class="d-text" id="dDesc">—</p>
+            <a class="d-visit" href="#" target="_blank" rel="noopener">View opportunity
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu overlay (clear box) -->
+        <!-- Notifications -->
+        <div class="overlay" id="ov-notif">
+          <div class="scrim" data-close></div>
+          <div class="sheet">
+            <div class="grip"></div>
+            <h3>Notifications</h3>
+            <div id="notifList" style="margin-top:14px"></div>
+          </div>
+        </div>
+
+        <div class="overlay" id="ov-menu">
+          <div class="scrim" data-close></div>
+          <div class="menu">
+            <div class="menu-sec">Browse</div>
+            <div class="m-row" onclick="location.href='index-home.html'">Internships</div>
+            <div class="m-row" onclick="location.href='index-scholarships.html'">Scholarships</div>
+            <div class="m-row" onclick="location.href='index-extracurriculars.html'">Extracurriculars</div>
+            <div class="menu-sec">Library</div>
+            <div class="m-row active" onclick="location.href='index-saved.html'">Saved</div>
+            <div class="m-row" onclick="location.href='index-tracker.html'">Tracker</div>
+            <div class="menu-sec">Account</div>
+            <div class="m-row account" onclick="location.href='index-profile.html'"><span class="m-avatar">E</span>Emelyn Angga</div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const openOv = id => $(id).classList.add('open');
+  const closeOv = el => el.classList.remove('open');
+
+  $('menuBtn').addEventListener('click', () => openOv('ov-menu'));
+  // ---- notifications ----
+  const NOTIFS = [
+    { t:"You're accepted!", s:"Linear \u00b7 Software Engineer Intern", time:"2h", unread:true },
+    { t:"Application viewed", s:"Figma \u00b7 Product Designer Intern", time:"1d", unread:true },
+    { t:"New matches for you", s:"3 internships in Design", time:"2d", unread:false },
+  ];
+  (function () {
+    const list = document.getElementById('notifList');
+    if (list) list.innerHTML = NOTIFS.length
+      ? NOTIFS.map(n => `<div class="notif-row ${n.unread ? '' : 'read'}"><span class="notif-dot"></span><div class="notif-txt"><div class="nt">${n.t}</div><div class="ns">${n.s}</div></div><span class="notif-time">${n.time}</span></div>`).join('')
+      : '<div class="notif-empty">No notifications yet</div>';
+    const dot = document.querySelector('#bellBtn .dot');
+    if (dot && !NOTIFS.some(n => n.unread)) dot.style.display = 'none';
+    const bell = document.getElementById('bellBtn');
+    if (bell) bell.addEventListener('click', () => document.getElementById('ov-notif').classList.add('open'));
+  })();
+
+  $('filterBtn').addEventListener('click', () => openOv('ov-filter'));
+  document.querySelectorAll('.overlay').forEach(o => {
+    o.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => closeOv(o)));
+  });
+
+  // open detail on card tap
+  const DATA = {
+    "Software Engineer Intern": { type:"Internship", meta:"Linear · Jakarta, ID", pay:"$50 – $75 / mo",
+      desc:"Build and ship features across the product, working with designers and engineers from idea to launch." },
+    "Global Leaders Scholarship": { type:"Scholarship", meta:"Gates Foundation · Worldwide", pay:"$10,000 / year",
+      desc:"A fully funded award for high-achieving undergraduates, covering tuition and a yearly living stipend plus mentorship." },
+    "Robotics Club": { type:"Extracurricular", meta:"City College · Jakarta, ID", pay:"Free · 4 hrs / week",
+      desc:"Design, build, and program competition robots with a friendly team. All skill levels welcome." },
+    "Product Design Intern": { type:"Internship", meta:"Figma · Remote", pay:"$45 – $65 / mo",
+      desc:"Craft polished UI and flows for new product surfaces alongside researchers and engineers." },
+    "STEM Excellence Grant": { type:"Scholarship", meta:"NSF · United States", pay:"$7,500 / year",
+      desc:"Supports undergraduate students in STEM with funding, mentorship, and a research placement." },
+    "Debate Society": { type:"Extracurricular", meta:"City College · Jakarta, ID", pay:"Free · Weekly",
+      desc:"Sharpen argument and public-speaking skills through weekly debates and inter-college tournaments." }
+  };
+  document.querySelectorAll('.s-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('.s-book')) return;
+      const title = card.querySelector('.s-title').textContent.trim();
+      const d = DATA[title] || { type:"", meta:"", pay:"", desc:"" };
+      const thumb = card.querySelector('.s-thumb');
+      const letter = card.querySelector('.s-letter');
+      if (thumb) $('dIc').outerHTML = `<div class="d-ic" id="dIc" style="padding:0;overflow:hidden"><img src="${thumb.src}" style="width:100%;height:100%;object-fit:cover"></div>`;
+      else $('dIc').outerHTML = `<div class="d-ic" id="dIc">${letter ? letter.textContent : '•'}</div>`;
+      $('dTitle').textContent = title;
+      $('dType').textContent = d.type;
+      $('dMeta').textContent = d.meta;
+      $('dPay').textContent = d.pay;
+      $('dDesc').textContent = d.desc;
+      openOv('ov-detail');
+    });
+  });
+
+  // (preview helper) ?detail=N opens the Nth saved card
+  const _pd = new URLSearchParams(location.search).get('detail');
+  if (_pd !== null) { const cs = document.querySelectorAll('.s-card'); (cs[+_pd] || cs[0]).click(); }
+
+  // unsave toggle
+  document.querySelectorAll('.s-book').forEach(b => {
+    b.addEventListener('click', e => { e.stopPropagation(); b.closest('.s-card').classList.toggle('unsaved'); });
+  });
+
+  // category filter chips
+  const cats = new Set();
+  document.querySelectorAll('#f-cat .fchip').forEach(c => c.addEventListener('click', () => {
+    c.classList.toggle('on');
+    c.classList.contains('on') ? cats.add(c.dataset.cat) : cats.delete(c.dataset.cat);
+    applyFilters();
+  }));
+  $('resetFilters').addEventListener('click', () => {
+    document.querySelectorAll('#f-cat .fchip').forEach(c => c.classList.remove('on'));
+    cats.clear(); applyFilters();
+  });
+
+  // search + filter
+  const search = $('search');
+  search.addEventListener('input', applyFilters);
+  function applyFilters() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.s-card').forEach(card => {
+      const txt = card.textContent.toLowerCase();
+      const okText = !q || txt.includes(q);
+      const okCat = cats.size === 0 || cats.has(card.dataset.cat);
+      const show = okText && okCat;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    $('empty').style.display = shown ? 'none' : 'block';
+  }
+</script>
+</body>
+</html>

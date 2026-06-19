@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Option 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root { --canvas: #f1f1f0; --screen: #161616; }
+
+  html, body { height: 100%; }
+  body {
+    font-family: 'Apercu', 'Apercu Pro', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--canvas);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; color: #111; -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Presentation canvas ---- */
+  .stage {
+    position: relative; width: 760px; max-width: 96vw; aspect-ratio: 1 / 1;
+    background: var(--canvas); display: flex; align-items: center; justify-content: center;
+  }
+  .label { position: absolute; font-size: 13.5px; color: #4a4a4a; letter-spacing: .2px; }
+  .label.tl { top: 26px; left: 30px; }
+  .label.tr { top: 26px; right: 30px; }
+  .label.bl { bottom: 26px; left: 30px; }
+  .label.br { bottom: 26px; right: 30px; color: #6a6a6a; }
+
+  /* ---- Phone ---- */
+  .phone {
+    position: relative; width: 286px; height: 604px; background: #000;
+    border-radius: 46px; padding: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 40px 70px -30px rgba(0,0,0,.45);
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; background: var(--screen);
+    border-radius: 41px; overflow: hidden; display: flex; flex-direction: column; color: #fff;
+  }
+
+  /* ---- Photo background ---- */
+  .bg { position: absolute; inset: 0; z-index: 0; background: url("assets/bg2.webp") center / cover no-repeat; }
+  .top-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(8,8,10,.55) 0%, rgba(8,8,10,.15) 18%, rgba(8,8,10,0) 34%);
+  }
+  .layer { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+
+  /* ---- Status bar ---- */
+  .statusbar {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px 0 28px; font-size: 11.5px; font-weight: 600; letter-spacing: .3px;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 6px; }
+  .statusbar svg { display: block; }
+
+  /* ---- Close + hero ---- */
+  .topbar { padding: 4px 22px 0; }
+  .close {
+    width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: #fff; opacity: .92;
+  }
+  .hero { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding-bottom: 8px; }
+  .hero .title {
+    font-size: 20px; font-weight: 600; letter-spacing: -.3px; color: #fff;
+    text-shadow: 0 1px 18px rgba(0,0,0,.4);
+  }
+
+  /* ---- Bottom sheet ---- */
+  .sheet {
+    position: relative;
+    background: linear-gradient(to bottom, rgba(26,26,28,.86), rgba(14,14,16,.94));
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top-left-radius: 30px; border-top-right-radius: 30px;
+    padding: 26px 26px 22px;
+    display: flex; flex-direction: column;
+  }
+  .sheet-title { font-size: 21.5px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 4px; }
+  .sheet-sub { font-size: 11.5px; color: rgba(255,255,255,.55); margin-bottom: 22px; }
+
+  .opt {
+    width: 100%; height: 52px; border-radius: 26px; cursor: pointer; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+    transition: transform .12s ease, background .15s ease, filter .12s ease;
+  }
+  .opt svg { flex: 0 0 auto; }
+  .opt:active { transform: scale(.985); }
+  .opt svg { display: block; }
+
+  /* phone = primary white, Google/Apple = frosted glass */
+  .opt.primary { background: #fff; color: #0a0a0a; border: none; }
+  .opt.primary:hover { filter: brightness(.94); }
+  .opt.glass {
+    background: rgba(255,255,255,.10); color: #fff;
+    border: 1px solid rgba(255,255,255,.24);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .opt.glass:hover { background: rgba(255,255,255,.18); }
+
+  .switch { text-align: center; margin-top: 14px; font-size: 11.5px; color: rgba(255,255,255,.6); }
+  .switch a { color: #fff; text-decoration: none; font-weight: 600; }
+  .switch a:hover { text-decoration: underline; }
+
+  .home-indicator {
+    position: absolute; z-index: 3; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85);
+  }
+
+  @media (max-width: 520px) { .label { display: none; } .stage { aspect-ratio: auto; } }
+  /* backlit panel edges */
+  .card, .sheet, #ov-menu .menu, .s-card, .t-card, .panel, .detail {
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 16px 38px -22px rgba(0,0,0,.78);
+  }
+  /* clear glass buttons (no color, no highlight, shorter) */
+  .btn.primary, .btn.glass, .opt.primary, .opt.glass, .cta, .getstarted,
+  .visit, .d-visit, .btn-apply, .btn-save, .submit, .d-confirm, .login-btn {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    height: 44px !important;
+  }
+  .btn.primary:hover, .btn.glass:hover, .opt.primary:hover, .opt.glass:hover, .cta:hover,
+  .getstarted:hover, .visit:hover, .d-visit:hover, .btn-apply:hover, .btn-save:hover,
+  .submit:hover, .d-confirm:hover, .login-btn:hover {
+    background: rgba(255,255,255,.15) !important; filter: none !important;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <span class="label tl">Design Concept</span>
+    <span class="label tr">Log in · Option 2</span>
+    <span class="label bl">Nikita Rybakov</span>
+    <span class="label br">28 March</span>
+
+    <div class="phone">
+      <div class="screen">
+
+        <div class="bg"></div>
+        <div class="top-scrim"></div>
+
+        <div class="layer">
+          <!-- Status bar -->
+          <div class="statusbar">
+            <span>9:27</span>
+            <span class="icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+                <rect x="0"  y="7" width="3" height="4"  rx="1" fill="#fff"/>
+                <rect x="4.5" y="5" width="3" height="6"  rx="1" fill="#fff"/>
+                <rect x="9"  y="3" width="3" height="8"  rx="1" fill="#fff"/>
+                <rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/>
+              </svg>
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="#fff">
+                <path d="M8 2.2c2.5 0 4.8 1 6.5 2.6.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A7 7 0 0 0 8 4.4a7 7 0 0 0-4.9 2c-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A9.3 9.3 0 0 1 8 2.2Z"/>
+                <path d="M8 6c1.2 0 2.3.5 3.1 1.3.3.3.3.7 0 1l-.6.6c-.3.3-.7.3-1 0A2.2 2.2 0 0 0 8 8.2c-.6 0-1.1.2-1.5.7-.3.3-.7.3-1 0l-.6-.6c-.3-.3-.3-.7 0-1A4.4 4.4 0 0 1 8 6Z"/>
+                <circle cx="8" cy="10" r="1.1"/>
+              </svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+                <rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#fff" stroke-opacity=".4"/>
+                <rect x="2" y="2" width="18" height="8" rx="1.8" fill="#fff"/>
+                <path d="M23 4v4c.9-.3.9-3.7 0-4Z" fill="#fff" fill-opacity=".5"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Close -->
+          <div class="topbar">
+            <div class="close" onclick="location.href='index.html'" title="Back">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M2 2 L16 16 M16 2 L2 16" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hero / Welcome over photo -->
+          <div class="hero">
+            <h1 class="title">Welcome</h1>
+          </div>
+
+          <!-- Bottom sheet: choose a login method -->
+          <div class="sheet">
+            <h2 class="sheet-title">Log in</h2>
+            <p class="sheet-sub">Choose how you'd like to continue</p>
+
+            <button class="opt primary" title="Continue with username">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="#0a0a0a">
+                <circle cx="8" cy="5" r="3"/>
+                <path d="M2 14c0-3.3 2.7-5 6-5s6 1.7 6 5"/>
+              </svg>
+              Continue with username
+            </button>
+
+            <button class="opt glass" title="Continue with Google">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="#fff">
+                <path d="M9 7.4v3.3h4.6c-.2 1.2-1.5 3.5-4.6 3.5A5.2 5.2 0 1 1 12.5 5l2.3-2.2A8.5 8.5 0 1 0 9 17.4c4.9 0 8.2-3.4 8.2-8.3 0-.6 0-1-.1-1.6H9Z"/>
+              </svg>
+              Continue with Google
+            </button>
+
+            <button class="opt glass" title="Continue with Apple">
+              <svg width="15" height="17" viewBox="0 0 15 17" fill="#fff">
+                <path d="M12.3 9c0-2 1.6-3 1.7-3a3.6 3.6 0 0 0-2.9-1.5c-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C2.3 4.5.8 6 .8 9c0 1 .4 2.3 1 3.6.8 1.6 1.7 3.2 3 3.2 1 0 1.4-.6 2.7-.6 1.3 0 1.6.6 2.7.6 1.3 0 2.1-1.4 2.9-3 .5-1 .8-2 .8-2.1-.1 0-2.3-.9-2.3-3.4ZM10.3 3.2C11 2.3 11.4 1.2 11.3 0c-1 0-2.2.7-2.9 1.5-.6.7-1.1 1.9-1 3 1.1.1 2.2-.6 2.9-1.3Z"/>
+              </svg>
+              Continue with Apple
+            </button>
+
+            <p class="switch">New here? <a href="index-signup.html">Sign up</a></p>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
