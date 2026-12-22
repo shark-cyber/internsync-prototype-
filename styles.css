@@ -1,0 +1,14 @@
+/* contact, privacy and terms */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:var(--jet)}
+.top .btn{min-height:44px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none}.brand img{height:30px;width:auto}
+.legal{background:var(--soft);color:var(--jet);padding:clamp(56px,8vw,120px) var(--pad);min-height:80svh}
+.legal>*{max-width:70ch}
+.legal h1{font:900 clamp(64px,11vw,190px)/.86 var(--big);text-transform:uppercase;letter-spacing:-.015em;max-width:none}
+.legal .updated{margin:24px 0 48px;color:var(--stone)}
+.legal h2{font-size:22px;font-weight:600;margin:36px 0 10px}
+.legal p,.legal li{margin-bottom:10px}.legal ul{margin-left:22px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;max-width:900px}
+.panel{border-top:3px solid var(--jet);padding-top:16px}.panel h3{font-size:clamp(20px,2vw,26px);font-weight:600;margin:6px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;max-width:none}
+.legal .btn.line:hover{background:var(--flame)}
