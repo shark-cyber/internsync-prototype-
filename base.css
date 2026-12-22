@@ -20,3 +20,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{text-decoration:non
 /* store buttons in the header: both on a computer, the right one on a phone */
 .stores{display:flex;gap:10px;flex:none}.stores .btn{min-height:44px;padding:0 18px}.stores i{font-style:normal}.stores i+i{display:none}
 @media (max-width:760px){.stores i{display:none}.stores i+i{display:inline}.stores .play,.android .stores .ios{display:none}.android .stores .play{display:inline-flex}}
+footer.big{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px 40px;padding:clamp(48px,5vw,80px) var(--pad);border-top:1px solid #2B2826}footer.big nav{flex-direction:column;flex-wrap:nowrap;gap:12px}footer.big b{color:var(--soft);font-weight:600}footer.big p{margin-top:16px}footer.big .brand{color:var(--soft);display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px}footer.big .brand img{height:30px;width:auto}
+@media (max-width:760px){footer.big{grid-template-columns:1fr 1fr}footer.big>div{grid-column:1/-1}}
