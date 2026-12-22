@@ -1,0 +1,18 @@
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--jet:#0A0A0A;--soft:#F4F1EC;--flame:#FF4F18;--ash:#A8A29C;--stone:#5F5A55;
+  --big:"Big Shoulders","Arial Narrow",Impact,sans-serif;--text:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--jet)}
+body{color:var(--soft);font:400 18px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}img{display:block;max-width:100%;height:auto}
+::selection{background:var(--flame);color:var(--jet)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:4px;background:var(--flame);color:var(--jet);font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--soft)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{background:var(--soft);color:var(--jet)}
+.btn.jet{background:var(--jet);color:var(--soft)}.btn.jet:hover{background:var(--flame);color:var(--jet)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:24px var(--pad) 32px;background:var(--jet);color:var(--ash);font-size:15px;position:relative}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}footer a{text-decoration:none}footer a:hover{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
