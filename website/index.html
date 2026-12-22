@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InternSync | Internships, scholarships and summer programs for high school students</title>
-<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on a 3D city at sunset with giant type behind the skyline, and scrolling flies you down the avenue into the sun. Below are the common application, a swipeable phone with sample listings, a giant list of opportunity types, and sections for businesses and schools.">
-<meta name="description" content="InternSync is a free app for high school students. Fill out one common application, then swipe through internships, scholarships, summer programs and competitions.">
+<title>InternSync | Internships, scholarships and opportunities for high school students</title>
+<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on the real downtown Chicago in 3D at sunset with giant type behind the skyline, and scrolling flies you down Jackson Boulevard into the sun. Below are the common application, a swipeable copy of the real app with sample listings, a giant list of year-round opportunity types, and sections for businesses and schools.">
+<meta name="description" content="InternSync is a free app for high school students. Fill out one common application, then swipe through internships, scholarships, competitions and programs all year long.">
 <meta property="og:title" content="InternSync | Find your way in">
-<meta property="og:description" content="One common application for internships, scholarships and summer programs. Free to download.">
+<meta property="og:description" content="One common application for internships, scholarships, competitions and more, all year long. Free to download.">
 <meta property="og:image" content="https://internsync.net/assets/share.jpg">
 <meta property="og:url" content="https://internsync.net/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,6 +15,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
 <link rel="stylesheet" href="base.css">
 <style>
 .skip{position:fixed;left:12px;top:-80px;z-index:60;background:var(--soft);color:var(--jet);padding:12px 18px}.skip:focus{top:12px}
@@ -25,9 +26,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 .bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);transition:transform .35s cubic-bezier(.22,1,.36,1),background .25s}
 .bar.solid{background:var(--jet)}.bar.flame{color:var(--jet)}.bar.flame .brand img{filter:brightness(0)}.bar.flame .btn{background:var(--jet);color:var(--soft)}.bar.away{transform:translateY(-110%)}.bar:focus-within{transform:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.01em;text-decoration:none}.brand img{height:30px;width:auto}
-.bar nav{display:flex;align-items:center;gap:28px;font-size:16px}.bar nav a{text-decoration:none}.bar nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
-.bar .btn{min-height:44px;padding:0 20px}
-@media (max-width:760px){.bar nav a:not(.btn){display:none}}
+.bar nav{display:flex;align-items:center;gap:28px;font-size:16px;margin-left:auto}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:980px){.bar nav{display:none}}
 
 /* city stages */
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--jet);--sx:50vw;--sy:42svh}
@@ -45,6 +45,7 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 #intro p{max-width:34ch;text-wrap:balance;font-size:clamp(18px,1.6vw,24px);line-height:1.35;font-weight:500}
 .go{display:flex;gap:12px;flex:none}
 #line{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:9svh;font-size:clamp(50px,9vw,170px);max-width:11ch;opacity:0}
+#line::before{content:"";position:absolute;z-index:-1;inset:-14vw -16vw -30vw -20vw;background:radial-gradient(closest-side,rgba(10,10,10,.92) 45%,transparent)}
 #front{position:absolute;inset:0;z-index:4;background:var(--flame);clip-path:circle(0)}
 @media (max-width:760px){h2{font-size:17.4vw}.stage::after{inset:64% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.88) 45%)}.hero h1{font-size:min(37vw,21svh)}.hero h1 .w{display:block}#intro{flex-direction:column;align-items:stretch;gap:20px}.go .btn{flex:1;padding:0 12px}.hero{height:360svh}}
 @media (prefers-reduced-motion:reduce){.hero{height:100svh}#line,#front{display:none}}
@@ -56,7 +57,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 
 <header class="bar" id="bar">
   <a class="brand" href="#top"><img src="assets/logo-cream.png" alt="" width="32" height="56">InternSync</a>
-  <nav aria-label="Main"><a href="#apply">How it works</a><a href="#find">What's inside</a><a href="#for">Businesses and schools</a><a class="btn" href="#get">Get the app</a></nav>
+  <nav aria-label="Main"><a href="#apply">How it works</a><a href="#find">What's inside</a><a href="#for">Businesses and schools</a></nav>
+  <div class="stores"><a class="btn ios" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener"><i>App Store</i><i>Get the app</i></a><a class="btn play" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener"><i>Google Play</i><i>Get the app</i></a></div>
 </header>
 
 <main>
@@ -66,8 +68,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
     <h1 id="h1"><span>Find <b class="w">your</b></span><span>way in</span></h1>
     <div class="gl"></div>
     <div id="intro">
-      <p>Internships, scholarships and summer programs for high school students, all in one app.</p>
-      <div class="go"><a class="btn" href="#get">Get the app</a><a class="btn line" href="#apply">See how it works</a></div>
+      <p>Internships, scholarships, competitions and programs for high school students, all year long and all in one app.</p>
+      <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Google Play</a></div>
     </div>
     <p class="huge" id="line">Your first internship is down here</p>
     <div id="front"></div>
@@ -108,33 +110,64 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 .swipe{background:var(--soft);color:var(--jet);display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(30px,4vw,80px);padding:clamp(80px,9vw,150px) var(--pad)}
 .swipe h2{font-size:clamp(64px,11.4vw,216px)}
 .swipe .txt p{max-width:36ch;margin-top:32px;font-size:clamp(18px,1.5vw,22px)}
-.play{display:flex;flex-direction:column;align-items:center;gap:18px}
-.phone{position:relative;width:min(352px,86vw);aspect-ratio:9/17.6;border-radius:52px;background:var(--jet);padding:12px}
-.scr{position:absolute;inset:12px;border-radius:41px;background:#fff;overflow:hidden}
-.scr .top{display:flex;align-items:center;justify-content:center;height:78px;padding-top:14px}.scr .top img{height:34px;width:auto}
-.deck{container-type:inline-size;position:absolute;inset:86px 18px 122px;touch-action:pan-y}
-.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s}
+.swipe .go{margin-top:36px}
+.play{display:flex;flex-direction:column;align-items:center;gap:20px}.play>p{font-size:16px;color:var(--stone);text-align:center}
+/* The phone is the real feed screen, measured from the app: 1u is one point on a 390 wide iPhone. */
+@property --ig{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes ig{to{--ig:360deg}}
+.phone{position:relative;width:min(386px,88vw);aspect-ratio:9/18.6;border-radius:15.5%/7.5%;background:#1b1b1e;box-shadow:inset 0 0 0 2px #3b3b40;padding:0}
+.scr{--u:calc(100cqw/390);container-type:inline-size;position:absolute;inset:11px;border-radius:13.2%/6.2%;background:#0b0b0d;color:#fff;overflow:hidden;font-family:Montserrat,var(--text)}
+.scr>*{--u:calc(100cqw/390)}
+.sb{display:flex;justify-content:space-between;align-items:center;height:calc(50*var(--u));padding:calc(6*var(--u)) calc(34*var(--u)) 0;font-weight:600;font-size:calc(16*var(--u))}
+.sb::after{content:"";width:calc(25*var(--u));height:calc(12*var(--u));border-radius:calc(3.5*var(--u));border:1.5px solid #fff9;background:linear-gradient(#fff,#fff) 1.5px 50%/72% calc(100% - 3px) no-repeat}
+.sb::before{content:"";position:absolute;left:50%;top:calc(12*var(--u));width:calc(118*var(--u));height:calc(34*var(--u));margin-left:calc(-59*var(--u));border-radius:99px;background:#000}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:calc(14*var(--u)) calc(20*var(--u)) calc(8*var(--u))}
+.hd img{height:calc(26*var(--u));width:auto}
+.ib{position:relative;width:calc(38*var(--u));height:calc(38*var(--u));border-radius:calc(12*var(--u));display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.ib svg{width:calc(20*var(--u));height:calc(20*var(--u))}.ib.n::after{content:"";position:absolute;top:22%;right:24%;width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#f43f5e;box-shadow:0 0 0 1.5px #0b0b0d}
+.deck{position:absolute;inset:calc(126*var(--u)) calc(16*var(--u)) calc(118*var(--u));touch-action:pan-y}
+.deck::before,.deck::after{content:"";position:absolute;inset:-3px;border-radius:calc(30*var(--u));background:conic-gradient(from var(--ig),#4e8265,#161618,#9a5757,#161618,#4e8265);animation:ig 9s linear infinite}
+.deck::before{inset:-10px;filter:blur(24px);opacity:.55}
+.card{position:absolute;inset:0;z-index:1;border-radius:calc(28*var(--u));overflow:hidden;background:#111115 center/cover border-box;border:1px solid rgba(255,255,255,.1);cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .3s}
 .card.hold{transition:none;cursor:grabbing}
-.card strong{font:900 calc(var(--f)*1cqw)/.84 var(--big);text-transform:uppercase;letter-spacing:-.01em}
-.card b{display:block;font-size:20px;line-height:1.2}.card span{font-size:15.5px}
-.card.o{background:var(--flame)}.card.k{background:var(--jet);color:var(--soft)}.card.s{background:#DDD7CE}
-.card em{position:absolute;inset:0;display:grid;place-items:center;font:900 92px/1 var(--big);text-transform:uppercase;background:var(--soft);color:var(--jet);opacity:0;pointer-events:none}
-.none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:16px}
-.none b{font:900 50px/.86 var(--big);text-transform:uppercase}
-.keys{position:absolute;inset:auto 0 28px;display:flex;justify-content:center;gap:22px}
-.key{width:70px;height:70px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#EAE5DD;transition:transform .15s}.key.y{background:var(--flame)}
-.key:active{transform:scale(.93)}.key svg{width:26px;height:26px}
-.play p{font-size:16px;color:var(--stone);text-align:center}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(5,5,8,.42) 52%,rgba(5,5,8,.96))}
+.fl{position:absolute;z-index:3;top:calc(14*var(--u));left:calc(14*var(--u));background:rgba(18,18,26,.4);border-color:rgba(255,255,255,.28);width:calc(36*var(--u));height:calc(36*var(--u));pointer-events:none}
+.tag{border:1px solid var(--c);background:color-mix(in srgb,var(--c) 82%,transparent);border-radius:calc(20*var(--u));padding:calc(6*var(--u)) calc(12*var(--u));font-weight:600;font-size:calc(11*var(--u));line-height:1.25}
+.card .tag{position:absolute;top:calc(16*var(--u));right:calc(16*var(--u))}
+.lb{font-style:normal;position:absolute;top:calc(64*var(--u));padding:calc(5*var(--u)) calc(12*var(--u));border:2px solid;border-radius:calc(10*var(--u));font-weight:700;font-size:calc(17*var(--u));letter-spacing:.09em;opacity:0;line-height:1.2}
+.lb.s{left:calc(18*var(--u));color:#5fd08a}.lb.p{right:calc(18*var(--u));color:#f08585}
+.bd{position:absolute;inset:auto 0 0;padding:calc(20*var(--u));line-height:1.25}
+.bd b{display:block;font-weight:600;font-size:calc(24*var(--u));letter-spacing:-.02em;line-height:1.18}
+.mt{color:rgba(255,255,255,.78);font-size:calc(13*var(--u));margin-top:calc(8*var(--u))}.py{font-weight:600;font-size:calc(15*var(--u));margin-top:calc(5*var(--u))}
+.cp{display:flex;flex-wrap:wrap;gap:calc(7*var(--u));margin-top:calc(12*var(--u))}.cp span{padding:calc(5*var(--u)) calc(11*var(--u));border-radius:calc(14*var(--u));background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-weight:500;font-size:calc(11*var(--u))}
+.ds{color:rgba(255,255,255,.68);font-weight:300;font-size:calc(12*var(--u));line-height:1.5;margin-top:calc(12*var(--u));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.none{position:absolute;inset:0;z-index:1;border-radius:calc(28*var(--u));background:#0d0d11;display:grid;place-content:center;justify-items:center;text-align:center}
+.none b{font-weight:600;font-size:calc(18*var(--u))}.none span{color:rgba(255,255,255,.5);font-size:calc(13*var(--u));margin:calc(8*var(--u)) 0 calc(22*var(--u))}
+.gb{min-height:calc(48*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-weight:600;font-size:calc(14*var(--u));cursor:pointer}.gb:hover{background:rgba(255,255,255,.16)}
+.keys{position:absolute;inset:auto 0 calc(36*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(22*var(--u))}
+.key{border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;transition:transform .15s}.key:active{transform:scale(.92)}.key svg{width:46%;height:46%}
+#no{width:calc(54*var(--u));height:calc(54*var(--u));background:#ef4444}#more{width:calc(46*var(--u));height:calc(46*var(--u));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}#yes{width:calc(60*var(--u));height:calc(60*var(--u));background:#22c55e}
+.hb{position:absolute;bottom:calc(9*var(--u));left:50%;width:calc(134*var(--u));height:calc(5*var(--u));margin-left:calc(-67*var(--u));border-radius:9px;background:#fff}
+.sheet{position:absolute;inset:0;z-index:5;background:rgba(6,6,10,.45);display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sheet>div{width:100%;background:rgba(20,20,24,.98);border-top:1px solid rgba(255,255,255,.12);border-radius:calc(28*var(--u)) calc(28*var(--u)) 0 0;padding:calc(14*var(--u)) calc(22*var(--u)) calc(40*var(--u));transform:translateY(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);line-height:1.3}
+.sheet>div::before{content:"";display:block;width:calc(38*var(--u));height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto calc(14*var(--u))}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .25s}.sheet.open>div{transform:none}
+.sheet h4{font-weight:600;font-size:calc(20*var(--u));letter-spacing:-.015em;margin-bottom:calc(12*var(--u))}.sheet .tag{display:inline-block}
+.sheet h5{font-weight:600;font-size:calc(12*var(--u));color:rgba(255,255,255,.6);letter-spacing:.03em;margin:calc(18*var(--u)) 0 calc(8*var(--u))}
+.sheet .ab{font-weight:300;font-size:calc(13.5*var(--u));line-height:1.6;color:rgba(255,255,255,.8)}.sheet .hn{color:rgba(255,255,255,.6);font-size:calc(12*var(--u));line-height:1.5;margin:calc(14*var(--u)) 0 calc(22*var(--u))}.sheet .gb{width:100%}
 @media (max-width:860px){.swipe{grid-template-columns:1fr}}
 </style>
 <section class="swipe" aria-labelledby="sh">
-  <div class="txt"><h2 id="sh">Swipe right on your summer</h2>
-    <p>Each card is an opportunity. Swipe right to save it and left to skip it. A team of counselors adds new ones every week.</p></div>
+  <div class="txt"><h2 id="sh">Swipe right all year</h2>
+    <p>Fall internships, spring scholarships, summer programs, and volunteering whenever you have a free Saturday. Swipe right to save one and left to pass. A team of counselors adds new ones every week.</p>
+    <div class="go"><a class="btn jet" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Google Play</a></div></div>
   <div class="play">
     <div class="phone"><div class="scr">
-      <div class="top"><img src="assets/logo-ink.png" alt="" width="40" height="70"></div>
+      <div class="sb" aria-hidden="true">9:41</div>
+      <div class="hd" aria-hidden="true"><span class="ib"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M88 152h336M88 256h336M88 360h336"/></svg></span><img src="assets/logo-cream.png" alt="" width="32" height="56"><span class="ib n"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M427.68 351.43C402 320 383.87 304 383.87 217.35 383.87 138 343.35 109.73 310 96c-4.43-1.82-8.6-6-9.95-10.55C294.2 65.54 277.8 48 256 48s-38.21 17.55-44 37.47c-1.35 4.6-5.52 8.71-9.95 10.53-33.39 13.75-73.87 41.92-73.87 121.35C128.13 304 110 320 84.32 351.43 73.68 364.45 83 384 101.61 384h308.88c18.51 0 27.77-19.61 17.19-32.57M320 384v16a64 64 0 0 1-128 0v-16"/></svg></span></div>
       <div class="deck" id="deck" role="group" aria-label="Sample opportunity cards"></div>
-      <div class="keys"><button class="key" id="no" aria-label="Skip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="key y" id="yes" aria-label="Save"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2.5h12a1 1 0 0 1 1 1V22l-7-4.8L5 22V3.5a1 1 0 0 1 1-1z"/></svg></button></div>
+      <div class="keys"><button class="key" id="no" aria-label="Pass"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M161 161l190 190M351 161L161 351"/></svg></button><button class="key" id="more" aria-label="More about this one"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M256 112v288M400 256H112"/></svg></button><button class="key" id="yes" aria-label="Save"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M416 128 192 384l-96-96"/></svg></button></div>
+      <div class="hb"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Opportunity details"><div id="info"></div></div>
     </div></div>
     <p id="tally" aria-live="polite">Try it. These are sample listings.</p>
   </div>
@@ -160,13 +193,13 @@ h2{font-size:clamp(64px,13.2vw,250px)}
   <p>LinkedIn was built for people who already have a career, and you have to scroll past everyone else's to find anything. InternSync only shows you opportunities.</p>
 </section>
 <section class="find" id="find" aria-labelledby="fh">
-  <h3 id="fh">What you'll find instead</h3>
+  <h3 id="fh">What you'll find instead, all year long</h3>
   <ul id="rows">
-    <li><b>Internships</b><span>Real work at real businesses.</span></li>
+    <li><b>Internships</b><span>Real work at real businesses, during school or on a break.</span></li>
     <li><b>Scholarships</b><span>Help paying for what comes after graduation.</span></li>
-    <li><b>Summer programs</b><span>A better plan for June than figuring it out in June.</span></li>
     <li><b>Competitions</b><span>For people who like having something to win.</span></li>
     <li><b>Volunteering</b><span>Hours that go to something you care about.</span></li>
+    <li><b>Programs</b><span>After school, over a break, or all summer.</span></li>
     <li><b>Jobs and clubs</b><span>The ones you'd usually hear about too late.</span></li>
   </ul>
 </section>
@@ -206,8 +239,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
     <div class="sky"></div>
     <div class="huge word" aria-hidden="true">InternSync</div>
     <div class="gl"></div>
-    <div class="cta"><h2 id="gh">Go get your summer</h2>
-      <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551">Download for iPhone</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app">Download for Android</a></div></div>
+    <div class="cta"><h2 id="gh">Go find yours</h2>
+      <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">Get it on the App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Get it on Google Play</a></div></div>
   </div>
 </section>
 </main>
@@ -232,43 +265,55 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* swipe deck */
 const LIST = [
-  ['o', 'Intern', 31, 'Marketing intern', 'Local startup in Frisco, paid'],
-  ['k', 'Win<br>it', 58, 'Business pitch competition', 'Teams of up to four'],
-  ['s', 'Fund<br>it', 53, 'STEM scholarship', 'Open to grades 9 to 12'],
-  ['k', 'Get<br>away', 48, 'Summer research program', 'Six weeks on a campus'],
-  ['o', 'Help<br>out', 55, 'Hospital volunteer', 'Weekend shifts']
+  ['internship', '#8b5cf6', 'Internship', 'Marketing Intern', 'Local business • Frisco, TX', '$15 an hour', ['Part-time', 'On-site', 'Fall'], 'Help plan posts, write captions and track what people click on. A few afternoons a week after school, working right next to the owner.'],
+  ['scholarship', '#3b82f6', 'Scholarship', 'STEM Scholarship', 'Community foundation • Online', '$2,500 award', ['Merit-based', 'Grades 9 to 12', 'Spring'], 'For students who build things, in class or in the garage. Send your common application and a short note about a project you finished.'],
+  ['volunteer', '#f97316', 'Extracurricular', 'Reading Tutor', 'Elementary school • On-site', 'Volunteer hours', ['Weekly', 'Beginner friendly', 'All year'], 'Read with second and third graders one afternoon a week. No experience needed, and the hours count toward service requirements.'],
+  ['program', '#f97316', 'Extracurricular', 'City Design Program', 'University campus • Chicago, IL', 'Free to attend', ['Six weeks', 'Portfolio', 'Summer'], 'Spend six weeks learning how a city gets drawn, then design a block of your own with a small team and present it at the end.']
 ];
-const deck = $('deck'), tally = $('tally'); let saved = 0;
+const deck = $('deck'), tally = $('tally'), sheet = $('sheet'), start = tally.textContent; let saved = 0;
 const cards = () => [...deck.querySelectorAll('.card:not(.gone)')], topCard = () => cards().pop();
-const stack = () => cards().reverse().forEach((c, i) => { c.style.transform = `translateY(${i * 9}px) scale(${1 - i * .045})`; c.style.opacity = i > 2 ? 0 : 1; c.tabIndex = i ? -1 : 0; });
+const stack = () => { const c = cards(); c.forEach((e, i) => e.tabIndex = i === c.length - 1 ? 0 : -1); document.querySelector('.fl').hidden = !c.length; };
+const chips = a => `<div class="cp">${a.map(t => `<span>${t}</span>`).join('')}</div>`;
 function build() {
-  saved = 0;
-  deck.innerHTML = '<div class="none"><b>That\'s how it works</b><button class="btn jet" id="again">Start over</button></div>';
-  [...LIST].reverse().forEach(([tone, big, f, title, meta]) => {
-    const c = document.createElement('article'); c.className = 'card ' + tone;
-    c.innerHTML = `<strong style="--f:${f}">${big}</strong><div><b>${title}</b><span>${meta}</span></div><em></em>`;
+  saved = 0; tally.textContent = start;
+  deck.innerHTML = '<div class="none"><b>You\'re all caught up</b><span>Check back soon for new matches.</span><button class="gb" id="again">Start over</button></div>';
+  [...LIST].reverse().forEach(d => {
+    const c = document.createElement('article'), [img, col, tag, title, meta, pay, tags, desc] = d; c.className = 'card'; c.d = d;
+    c.style.cssText = `--c:${col};background-image:url(assets/card-${img}.jpg)`; c.setAttribute('aria-label', `${title}, ${meta}. Right arrow saves, left arrow passes.`);
+    c.innerHTML = `<span class="tag">${tag}</span><i class="lb s">SAVE</i><i class="lb p">PASS</i><div class="bd"><b>${title}</b><p class="mt">${meta}</p><p class="py">${pay}</p>${chips(tags)}<p class="ds">${desc}</p></div>`;
     deck.append(c); grab(c);
   });
-  $('again').tabIndex = -1; $('again').onclick = () => { build(); tally.textContent = 'Try it. These are sample listings.'; };
+  deck.insertAdjacentHTML('beforeend', '<span class="ib fl" aria-hidden="true"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M368 128h80M64 128h240M368 384h80M64 384h240M208 256h240M64 256h80"/><circle cx="336" cy="128" r="32"/><circle cx="176" cy="256" r="32"/><circle cx="336" cy="384" r="32"/></svg></span>');
+  $('again').tabIndex = -1; $('again').onclick = () => { build(); topCard().focus({ preventScroll: true }); };
   stack();
 }
-function stamp(c, d) { const e = c.lastElementChild; e.textContent = d > 0 ? 'Saved' : 'Skipped'; e.style.opacity = Math.min(.92, Math.abs(d)); }
+function stamp(c, d) { const [s, p] = c.querySelectorAll('.lb'); s.style.opacity = Math.min(1, Math.max(0, d)); p.style.opacity = Math.min(1, Math.max(0, -d)); }
 function send(c, dir) {
   if (!c) return; if (dir > 0) saved++;
   const focused = document.activeElement === c;
-  c.classList.add('gone'); stamp(c, dir); c.style.transform = `translate(${dir * 135}%,-4%) rotate(${dir * 18}deg)`; c.style.opacity = 0;
+  c.classList.add('gone'); stamp(c, dir); c.style.transform = `translateX(${dir * 135}%) rotate(${dir * 12}deg)`;
   tally.textContent = saved === 1 ? '1 opportunity saved' : saved + ' opportunities saved';
-  stack(); const n = topCard(); if (!n) $('again').tabIndex = 0; if (focused) (n || $('again')).focus();
-  setTimeout(() => c.remove(), reduce ? 0 : 420);
+  stack(); const n = topCard(); if (!n) $('again').tabIndex = 0; if (focused) (n || $('again')).focus({ preventScroll: true });
+  setTimeout(() => c.remove(), reduce ? 0 : 340);
 }
 function grab(c) {
   let x0 = 0, dx = 0, on = false;
   c.addEventListener('pointerdown', e => { if (c !== topCard()) return; on = true; x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.classList.add('hold'); });
-  c.addEventListener('pointermove', e => { if (!on) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; stamp(c, dx / 130); });
-  const up = () => { if (!on) return; on = false; c.classList.remove('hold'); if (Math.abs(dx) > 90) send(c, Math.sign(dx)); else { stamp(c, 0); stack(); } };
+  c.addEventListener('pointermove', e => { if (!on) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; stamp(c, dx / 90); });
+  const up = () => { if (!on) return; on = false; c.classList.remove('hold'); if (Math.abs(dx) > 90) send(c, Math.sign(dx)); else { stamp(c, 0); c.style.transform = ''; } };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', () => { dx = 0; up(); });
-  c.addEventListener('keydown', e => { if (e.key === 'ArrowRight') send(c, 1); if (e.key === 'ArrowLeft') send(c, -1); });
+  c.addEventListener('keydown', e => { if (e.key === 'ArrowRight') send(c, 1); if (e.key === 'ArrowLeft') send(c, -1); if (e.key === 'Enter') info(); });
 }
+/* the + button opens the same sheet the app does */
+function info() {
+  const c = topCard(); if (!c) return; const [, col, tag, title, meta, pay, , desc] = c.d;
+  $('info').innerHTML = `<h4>${title}</h4><span class="tag" style="--c:${col}">${tag}</span><p class="mt">${meta}</p><p class="py">${pay}</p><h5>ABOUT</h5><p class="ab">${desc}</p><p class="hn">Save this opportunity now and apply later from your Saved tab.</p><button class="gb" id="shut">Close</button>`;
+  sheet.classList.add('open'); $('shut').onclick = shut; $('shut').focus({ preventScroll: true });
+}
+function shut() { sheet.classList.remove('open'); $('more').focus({ preventScroll: true }); }
+sheet.addEventListener('click', e => { if (e.target === sheet) shut(); });
+sheet.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); if (e.key === 'Tab') e.preventDefault(); });
+$('more').onclick = info;
 $('yes').onclick = () => send(topCard(), 1); $('no').onclick = () => send(topCard(), -1);
 build();
 }
