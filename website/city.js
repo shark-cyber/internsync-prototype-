@@ -41,16 +41,18 @@ function buildings() {
     const P = []; let e = 0, nn = 0;
     for (let j = 0; j < k; j++, i += 2) { e += D[i]; nn += D[i + 1]; P.push([nn * .5 * M, -e * .5 * M]); }  // [x, z], z flipped below
     let cx = 0, cz = 0; for (const p of P) { p[1] = -p[1]; cx += p[0] / k; cz += p[1] / k; }
-    const s = win ? rnd() * .98 + .01 : -1, delay = rnd() * .4 + clamp((190 - cz) / 1400, 0, .3);
+    const st = Math.max(0, win - 1), s = win ? st + rnd() * .98 + .01 : -1, delay = rnd() * .4 + clamp((190 - cz) / 1400, 0, .3);
     const top = P.map(([x, z]) => [cx + (x - cx) * t, cz + (z - cz) * t]);
+    const es = P.map(p => p[1]), e0 = Math.min(...es), e1 = Math.max(...es), Y = P.map(p => st === 5 ? y1 - (y1 - y0) * (p[1] - e0) / (e1 - e0) * .96 : y1);  // the diamond roof slopes to the lake
     let u = 0;
     for (let j = 0; j < k; j++) {
       const a = P[j], b = P[(j + 1) % k], A = top[j], B = top[(j + 1) % k], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1;
+      const W = st === 3 ? 10 : L; if (st === 3) u = j * 20;
       const nx = -dz / L, nz = dx / L, v = vert(a[0], y0, a[1], nx, 0, nz, u, s, y1, delay);
-      vert(b[0], y0, b[1], nx, 0, nz, u + L, s, y1, delay); vert(B[0], y1, B[1], nx, 0, nz, u + L, s, y1, delay); vert(A[0], y1, A[1], nx, 0, nz, u, s, y1, delay);
+      vert(b[0], y0, b[1], nx, 0, nz, u + W, s, y1, delay); vert(B[0], Y[(j + 1) % k], B[1], nx, 0, nz, u + W, s, y1, delay); vert(A[0], Y[j], A[1], nx, 0, nz, u, s, y1, delay);
       idx.push(v, v + 1, v + 2, v, v + 2, v + 3); u += Math.ceil(L) + 3;
     }
-    const r = n; top.forEach(p => vert(p[0], y1, p[1], 0, 1, 0, 0, s, y1, delay));
+    const r = n; top.forEach((p, j) => vert(p[0], Y[j], p[1], 0, 1, 0, 0, s, y1, delay));
     for (const f of THREE.ShapeUtils.triangulateShape(top.map(p => new THREE.Vector2(p[0], p[1])), [])) idx.push(r + f[0], r + f[1], r + f[2]);
   }
   const geo = new THREE.BufferGeometry();
@@ -69,11 +71,15 @@ function buildings() {
       varying vec3 vN; varying float vD, vY, vU; flat varying float vS, vH;
       void main(){
         vec3 col = vec3(0.034, 0.032, 0.034);
-        if (vN.y > 0.5) { col = vec3(0.060, 0.054, 0.054); }
+        if (vN.y > 0.5) { col = vec3(0.060, 0.054, 0.054); if (vS > 5.0 && vS < 6.0) col = mix(vec3(0.15, 0.12, 0.11), SOFT * 0.72, step(0.8, fract(vY * 0.5))); }
         else {
+          float st = floor(max(vS, 0.0)), tone = fract(vS * 23.7);
+          col = st > 0.5 ? col : mix(col, mix(vec3(0.085, 0.066, 0.056), vec3(0.052, 0.050, 0.058), step(0.5, fract(vS * 41.0))), tone);   // stone or glass
+          col += FLAME * 0.035 * tone * smoothstep(8.0, 60.0, vY);                    // glass picks up the sky
           col += abs(vN.x) * vec3(0.12, 0.034, 0.010) * smoothstep(0.0, 46.0, vY);   // last light on the side walls
           if (vS >= 0.0) {
             vec2 cell = vec2(0.80 + 0.5 * fract(vS * 5.1), 0.84);
+            if (st == 1.0) cell = vec2(0.50, 0.84); if (st == 2.0) cell = vec2(0.42, 0.90); if (st == 4.0) cell = vec2(1.1, 0.62);
             vec2 g = vec2(vU, vY) / cell + vec2(floor(vS * 310.0), 0.0), id = floor(g), f = fract(g);
             vec2 w = max(fwidth(g), 1e-4);
             vec2 a = smoothstep(vec2(0.2) - w, vec2(0.2) + w, f) * (1.0 - smoothstep(vec2(0.78) - w, vec2(0.78) + w, f));
@@ -81,6 +87,7 @@ function buildings() {
             float mask = mix(a.x * a.y, 0.34, blur);
             float r = h21(id + floor(vS * 971.0));
             float busy = 0.13 + 0.27 * fract(vS * 13.7);
+            if (st == 1.0) busy *= 0.8;
             float lit = mix(step(1.0 - busy, r), busy, smoothstep(0.75, 1.0, blur));
             float tw = 0.82 + 0.18 * sin(uTime * (0.4 + r) + r * 60.0);
             vec3 lamp = h21(id * 1.7 + vS * 91.0) > 0.40 ? SOFT * 0.92 : FLAME;
@@ -90,6 +97,20 @@ function buildings() {
             col = mix(col, vec3(0.075, 0.070, 0.072), mask * 0.8 * top);
             col = mix(col, lamp * tw * (0.72 + 0.28 * fract(r * 37.0)), mask * lit * top);
           }
+          float aa = clamp(1.0 - fwidth(vY) * 0.5, 0.25, 1.0);
+          if (st == 1.0) {                                         // Willis: the black louvre bands
+            float m = vY * 5.0, bd = step(118.0, m) * step(m, 128.0) + step(260.0, m) * step(m, 269.0) + step(356.0, m) * step(m, 365.0) + step(424.0, m);
+            col = mix(col, vec3(0.018), bd);
+          }
+          if (st == 2.0) col = mix(col, vec3(0.23, 0.185, 0.165), 0.75 * step(0.5, fract(vU / 0.84)) * aa);   // Aon: white stone piers
+          if (st == 3.0) {                                         // Hancock: the X braces
+            float x = mod(vU, 20.0) / 10.0, t = vY / 13.4, f = fract(t), ln = 0.028 + fwidth(x) * 0.7;
+            float br = 1.0 - smoothstep(ln, ln * 1.7, min(min(abs(x - f), abs(x - 1.0 + f)), min(min(x, 1.0 - x), min(f, 1.0 - f) * 1.2)));
+            col = mix(col, vec3(0.30, 0.20, 0.16), br);
+            if (vY > 66.6) col = SOFT * 0.95;                      // the lit band at the top
+          }
+          if (st == 4.0) col = mix(col, vY < 12.0 ? vec3(0.025) : vec3(0.21, 0.165, 0.145), step(0.62, fract(vY / 0.62)) * aa * 0.8);  // Marina City balconies
+          if (st == 6.0) col = SOFT * (0.62 + 0.38 * step(0.35, fract(vU * 0.5)));                                // 311 South Wacker's crown
         }
         gl_FragColor = vec4(haze(col, vD), 1.0);
       }`
@@ -164,8 +185,9 @@ function traffic() {
 }
 
 // Camera stops: [progress, x, y, z, look y, look z]. Over the lake, across Grant Park, down Jackson, past Willis Tower, into the sun.
-const FLIGHT = [[0, 46, 33, 238, 80, -120], [.3, 24, 26, 120, 38, -150], [.5, 0, 9, 16, 14, -170], [.8, 0, 6, -120, 13, -400], [1, 0, 6, -216, 34, -700]];
-const LIFT = [[0, 46, 24, 225, 50, -120], [1, 46, 36, 246, 78, -120]];
+const wide = innerWidth > innerHeight;   // a wide screen has room for the skyline from Willis to Aon
+const FLIGHT = [[0, wide ? 212 : 46, 33, wide ? 425 : 238, wide ? 92 : 80, -120], [.3, 24, 26, 120, 38, -150], [.5, 0, 9, 16, 14, -170], [.8, 0, 6, -120, 13, -400], [1, 0, 6, -216, 34, -700]];
+const LIFT = [[0, 150, 24, 330, 50, -120], [1, 222, 34, 440, 74, -120]];
 function sample(path, p) {
   let i = 0; while (i < path.length - 2 && p > path[i + 1][0]) i++;
   const a = path[i], b = path[i + 1], t = clamp((p - a[0]) / (b[0] - a[0]));
