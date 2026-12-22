@@ -4,418 +4,369 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InternSync | Internships, scholarships and summer programs for high school students</title>
-<meta name="claude:search" content="The InternSync marketing website: a dark editorial landing page for a free app that helps high school students find internships, scholarships and summer programs. Visitors can drag a stack of sample opportunity cards to save or skip them, then scroll through scenes about skipping social media noise and filling out one common application.">
+<meta name="claude:search" content="The InternSync marketing website: an editorial, monochrome landing page with one lime accent for a free app that helps high school students find internships, scholarships and summer programs. Visitors scroll through an exploded view of the app, drag a before and after divider that removes social media noise, and open an image accordion of opportunity types.">
 <meta name="description" content="InternSync is a free app for high school students. Fill out one common application, then swipe through internships, scholarships, summer programs and competitions. No feed, no followers, no noise.">
-<meta property="og:title" content="InternSync | Your summer starts with a swipe">
+<meta property="og:title" content="InternSync | Just you and your goals">
 <meta property="og:description" content="One common application for internships, scholarships and summer programs. Free for high school students.">
-<meta property="og:image" content="https://internsync.net/assets/app-preview.jpg">
-<meta property="og:url" content="https://internsync.net/">
+<meta property="og:image" content="https://internsync.net/assets/hero.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14142E">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"InternSync: Opportunity Finder","operatingSystem":"iOS, Android","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"InternSync LLC","url":"https://internsync.net"}}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --indigo:#14142E; --indigo-2:#1E1E40; --green:#17352D; --paper:#F1ECE2; --ink:#14142E;
-  --blue:#4361EE; --lime:#C5F82A; --mist:#A9A9C2; --rule:rgba(241,236,226,.14);
-  --serif:"Playfair Display",Georgia,serif; --sans:Inter,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(20px,4vw,56px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--indigo);color:var(--paper);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:50}
-.skip:focus{left:8px}
-
-/* ---------- top bar ---------- */
-.bar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .3s,backdrop-filter .3s}
-.bar.solid{background:rgba(20,20,46,.82);backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em}
-.brand img{height:28px;width:auto}
-.bar nav{display:flex;align-items:center;gap:26px;font-size:15px}
-.bar nav a{text-decoration:none;color:var(--mist)}
-.bar nav a:hover{color:var(--paper)}
-.bar nav a.get{color:var(--ink);background:var(--paper);padding:9px 18px;border-radius:999px;font-weight:500}
-.bar nav a.get:hover{background:var(--lime)}
-
-/* ---------- hero ---------- */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,4vw,64px);padding:120px var(--pad) 72px;position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(60% 70% at 78% 45%,rgba(67,97,238,.32),transparent 70%),
-  radial-gradient(40% 40% at 10% 100%,rgba(23,53,45,.7),transparent 70%)}
-.hero h1{font:400 clamp(58px,9.4vw,150px)/.9 var(--serif);letter-spacing:-.035em;margin-bottom:28px}
-.hero h1 span{display:block}
-.hero h1 .i{font-style:italic;padding-left:.6em}
-.hero p.lede{max-width:34ch;font-size:clamp(17px,1.4vw,20px);color:#cfcfe0}
-.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.store{display:inline-flex;align-items:center;gap:12px;padding:12px 20px 12px 16px;border-radius:14px;text-decoration:none;border:1px solid var(--rule);transition:background .2s,border-color .2s}
-.store:hover{background:rgba(241,236,226,.06);border-color:rgba(241,236,226,.35)}
-.store svg{width:24px;height:24px;fill:currentColor}
-.store small{display:block;font-size:11px;color:var(--mist);line-height:1.1}
-.store b{display:block;font-weight:500;font-size:16px;line-height:1.25}
-
-/* deck */
-.deck-wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
-.deck{position:relative;width:min(360px,82vw);aspect-ratio:3/4.1;touch-action:pan-y}
-.card{position:absolute;inset:0;border-radius:26px;background:var(--paper);color:var(--ink);overflow:hidden;
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.6);cursor:grab;user-select:none;-webkit-user-select:none;
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform}
-.card.dragging{transition:none;cursor:grabbing}
-.card .art{height:46%;position:relative;overflow:hidden}
-.card .art span{position:absolute;bottom:14px;left:18px;font:italic 400 34px/1 var(--serif);color:var(--paper);letter-spacing:-.02em}
-.card .body{padding:20px 22px}
-.card h3{font:500 22px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:6px}
-.card .meta{font-size:14px;color:#5a5a72;margin-bottom:14px}
-.card .tags{display:flex;flex-wrap:wrap;gap:6px}
-.card .tags i{font-style:normal;font-size:12.5px;padding:5px 11px;border-radius:999px;background:#e5dfd2}
-.stamp{position:absolute;top:22px;padding:6px 14px;border:3px solid;border-radius:10px;font:600 20px/1 var(--sans);opacity:0;pointer-events:none}
-.stamp.save{left:20px;color:#0f6a3a;border-color:#0f6a3a;transform:rotate(-12deg)}
-.stamp.skip{right:20px;color:#c2413b;border-color:#c2413b;transform:rotate(12deg)}
-.deck-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border:1px dashed var(--rule);border-radius:26px;padding:30px;color:var(--mist)}
-.deck-empty b{display:block;font:italic 400 34px/1.1 var(--serif);color:var(--paper);margin-bottom:10px}
-.deck-empty button{margin-top:16px}
-.controls{display:flex;align-items:center;gap:14px}
-.ctl{width:58px;height:58px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
-.ctl:hover{background:rgba(241,236,226,.08)}
-.ctl:active{transform:scale(.94)}
-.ctl.yes{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.ctl svg{width:22px;height:22px}
-.tally{min-width:130px;text-align:center;font-size:14px;color:var(--mist)}
-.tally b{color:var(--lime);font-weight:600}
-.hint{font-size:13px;color:var(--mist);text-align:center}
-
-/* ---------- noise scene ---------- */
-.noise{background:var(--paper);color:var(--ink);height:260vh;position:relative}
-.noise .stick{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding:0 var(--pad);overflow:hidden}
-.noise ul{list-style:none;font:400 clamp(30px,4.6vw,66px)/1.12 var(--sans);letter-spacing:-.035em;color:#9b968b}
-.noise li{position:relative;width:max-content;max-width:100%;transition:color .3s}
-.noise li::after{content:"";position:absolute;left:-.1em;right:-.1em;top:54%;height:.07em;background:var(--ink);transform-origin:left;transform:scaleX(var(--x,0))}
-.noise .answer{position:absolute;left:var(--pad);right:var(--pad);bottom:12vh;font:italic 400 clamp(40px,6.6vw,104px)/1 var(--serif);letter-spacing:-.03em;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 40px))}
-.noise .answer small{display:block;font:400 clamp(16px,1.3vw,19px)/1.55 var(--sans);letter-spacing:0;margin-top:18px;max-width:46ch;color:#4a4a5e;font-style:normal}
-
-/* ---------- common app scene ---------- */
-.common{background:var(--green);height:300vh;position:relative}
-.common .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,80px);padding:90px var(--pad) 40px}
-.common h2{font:400 clamp(44px,6vw,96px)/.95 var(--serif);letter-spacing:-.03em;margin-bottom:24px}
-.common h2 em{display:block}
-.common .copy p{max-width:42ch;color:#cfe0d7;margin-bottom:14px}
-.form{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 50px 90px -40px rgba(0,0,0,.6);max-width:520px;width:100%;justify-self:end}
-.form header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;gap:12px}
-.form header b{font:italic 400 28px/1 var(--serif)}
-.form header span{font-size:13px;color:#6b6b80}
-.q{padding:14px 0;border-top:1px solid #ddd6c7}
-.q label{display:block;font-size:14px;color:#5a5a72;margin-bottom:6px}
-.q .a{min-height:1.6em;font-size:17px;font-weight:500}
-.q .a::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-3px;margin-left:2px;opacity:var(--caret,0)}
-.progress{height:4px;border-radius:4px;background:#e2dbcc;margin-top:18px;overflow:hidden}
-.progress i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--blue)}
-
-/* ---------- index of opportunities ---------- */
-.index{padding:clamp(90px,12vw,160px) var(--pad);background:var(--indigo)}
-.index h2{font:400 clamp(20px,1.6vw,24px)/1.4 var(--sans);color:var(--mist);max-width:34ch;margin-bottom:40px}
-.rows{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.row strong{font:400 clamp(40px,7.4vw,118px)/1 var(--serif);letter-spacing:-.035em;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
-.row span{font-size:15px;color:var(--mist);max-width:28ch;text-align:right}
-.row:hover strong{transform:translateX(.25em);font-style:italic;color:var(--lime)}
-
-/* ---------- review ---------- */
-.review{background:var(--blue);padding:clamp(90px,12vw,170px) var(--pad);overflow:hidden}
-.review blockquote{font:italic 400 clamp(54px,10vw,170px)/.92 var(--serif);letter-spacing:-.04em;max-width:12ch}
-.review cite{display:block;margin-top:28px;font:400 16px/1.5 var(--sans);font-style:normal;color:#dfe5ff}
-
-/* ---------- audiences ---------- */
-.aud{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr 1fr}
-.aud section{padding:clamp(70px,9vw,130px) var(--pad)}
-.aud section+section{border-left:1px solid #d9d2c3}
-.aud h3{font:400 clamp(36px,4.4vw,64px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:22px;max-width:12ch}
-.aud p{max-width:40ch;color:#3e3e52;margin-bottom:12px}
-.aud a.btn{display:inline-block;margin-top:18px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:500;background:var(--ink);color:var(--paper);transition:background .2s,color .2s}
-.aud a.btn:hover{background:var(--blue)}
-.aud .who{font-size:15px;color:#6b6b80;margin-bottom:18px}
-
-/* ---------- final ---------- */
-.final{position:relative;padding:clamp(100px,13vw,180px) var(--pad) 70px;display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:40px;overflow:hidden}
-.final h2{font:400 clamp(60px,10vw,168px)/.88 var(--serif);letter-spacing:-.04em}
-.final h2 span{display:block}
-.final h2 span:last-child{font-style:italic;color:var(--lime)}
-.final p{color:#cfcfe0;max-width:38ch;margin:26px 0 0}
-.phone{justify-self:center;width:min(270px,64vw);border-radius:40px;padding:9px;background:#05050d;box-shadow:0 60px 100px -40px rgba(0,0,0,.8);transform:rotate(4deg)}
-.phone img{border-radius:32px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:28px var(--pad) 40px;border-top:1px solid var(--rule);font-size:14px;color:var(--mist)}
-footer nav{display:flex;gap:22px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--paper)}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:104px}
-  .hero h1 .i{padding-left:0}
-  .bar nav a:not(.get){display:none}
-  .common .stick{grid-template-columns:1fr;align-content:center;gap:24px;padding-top:80px}
-  .common .copy p:not(:first-of-type){display:none}
-  .form{justify-self:stretch;padding:20px}
-  .q{padding:10px 0}
-  .aud{grid-template-columns:1fr}
-  .aud section+section{border-left:0;border-top:1px solid #d9d2c3}
-  .final{grid-template-columns:1fr}
-  .row{grid-template-columns:1fr}
-  .row span{text-align:left}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  .noise,.common{height:auto}
-  .noise .stick,.common .stick{position:relative;height:auto;padding-top:100px;padding-bottom:100px}
-  .noise .answer{position:relative;left:0;bottom:auto;margin-top:40px}
-}
+:root{--ivory:#EFEBE3;--ink:#14142E;--ink2:#22224a;--grey:#8a8778;--lime:#C5F82A;--line:rgba(20,20,46,.14);--lined:rgba(239,235,227,.16);
+--serif:"Playfair Display",Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",sans-serif;--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:70px}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.dark{background:var(--ink);color:var(--ivory)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<div class="bar" id="bar">
-  <a class="brand" href="/"><img src="assets/logo-cream.png" alt="" width="32" height="56">InternSync</a>
-  <nav>
-    <a href="#common">How it works</a>
-    <a href="#for">Schools and businesses</a>
-    <a class="get" href="#get">Get the app</a>
-  </nav>
-</div>
+<!-- PRELOADER (Velde-style wordmark wipe) -->
+<style>
+.pre{position:fixed;inset:0;z-index:100;background:var(--ivory);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+.pre b{font:400 clamp(48px,9vw,140px)/1 var(--serif);letter-spacing:-.04em;overflow:hidden}
+.pre b span{display:inline-block;transform:translateY(105%);animation:rise .8s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.pre.gone{clip-path:inset(0 0 100% 0)}
+@keyframes rise{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pre{display:none}}
+</style>
+<div class="pre" id="pre" aria-hidden="true"><b><span>InternSync</span></b></div>
 
-<main id="main">
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="h">
-    <div>
-      <h1 id="h"><span>Your summer</span><span class="i">starts with</span><span>a swipe.</span></h1>
-      <p class="lede">Internships, scholarships, summer programs and competitions for high school students. Fill out one common application, then swipe through opportunities that fit you.</p>
-      <div class="stores">
-        <a class="store" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-4 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V4h10v13z"/></svg>
-          <span><small>Free on the</small><b>App Store</b></span></a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.internsync.app">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 13.2a1.4 1.4 0 0 0 0-2.4L5.5 1.64A1 1 0 0 0 4 2.5z"/></svg>
-          <span><small>Free on</small><b>Google Play</b></span></a>
-      </div>
+<!-- BAR -->
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);mix-blend-mode:difference;color:#fff}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.brand img{height:26px;width:auto}
+.bar nav{display:flex;gap:26px;font-size:15px}
+.bar nav a{text-decoration:none;opacity:.8}.bar nav a:hover{opacity:1}
+@media (max-width:760px){.bar nav a:not(:last-child){display:none}}
+</style>
+<header class="bar"><a class="brand" href="#top"><img src="assets/logo-cream.png" alt="" width="32" height="56">InternSync</a>
+<nav><a href="#inside">The app</a><a href="#noise">Why it's different</a><a href="#for">Schools and businesses</a><a href="#get">Get it free</a></nav></header>
+
+<main id="top">
+<!-- HERO -->
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.hero .txt{padding:130px var(--pad) 60px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font:400 clamp(64px,10.5vw,176px)/.86 var(--serif);letter-spacing:-.045em}
+.hero h1 i{display:block}
+.hero h1 .plus{color:var(--lime);font-style:normal}
+.hero p{max-width:36ch;margin-top:28px;color:#c9c7d6;font-size:clamp(17px,1.3vw,19px)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.store{display:inline-flex;gap:12px;align-items:center;padding:11px 20px 11px 15px;border:1px solid var(--lined);border-radius:12px;text-decoration:none;transition:background .2s}
+.store:hover{background:rgba(239,235,227,.08)}
+.store svg{width:22px;height:22px;fill:currentColor}
+.store small{display:block;font-size:11px;opacity:.65;line-height:1.1}.store b{font-weight:500}
+.hero figure{position:relative;overflow:hidden;background:#3a3a3a}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(calc(1.08 + var(--hp,0)*.08));transform-origin:50% 80%}
+.hero figcaption{position:absolute;left:24px;bottom:22px;font-size:13px;color:#e9e6dd;opacity:.75}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero figure{height:62svh;order:-1}.hero .txt{padding-top:36px}}
+</style>
+<section class="hero dark" aria-labelledby="h1">
+  <div class="txt">
+    <h1 id="h1">Just you <i><span class="plus">+</span> your goals.</i></h1>
+    <p>Internships, scholarships and summer programs for high school students. Fill out one common application, then swipe through what fits you.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-4 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V4h10v13z"/></svg><span><small>Free on the</small><b>App Store</b></span></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.internsync.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 13.2a1.4 1.4 0 0 0 0-2.4L5.5 1.64A1 1 0 0 0 4 2.5z"/></svg><span><small>Free on</small><b>Google Play</b></span></a>
     </div>
-
-    <div class="deck-wrap">
-      <div class="deck" id="deck" aria-label="Try it: a stack of sample opportunity cards" role="region"></div>
-      <div class="controls">
-        <button class="ctl" id="no" aria-label="Skip this opportunity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="tally" aria-live="polite" id="tally">Try it out</div>
-        <button class="ctl yes" id="yes" aria-label="Save this opportunity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button>
-      </div>
-      <p class="hint">Drag a card. Right saves it, left skips it. These are sample cards.</p>
-    </div>
-  </section>
-
-  <!-- NOISE -->
-  <section class="noise" id="noise" aria-label="Why InternSync has no feed">
-    <div class="stick">
-      <ul id="noiseList">
-        <li>Thrilled to announce</li>
-        <li>Agree?</li>
-        <li>10 lessons from my CEO</li>
-        <li>Who's hiring</li>
-        <li>Repost if this resonates</li>
-        <li>Humbled and honored</li>
-      </ul>
-      <p class="answer" id="answer">No feed. No followers. Just opportunities.
-        <small>LinkedIn was built for adults with work history. InternSync was built for high school students, so there's nothing to post and nobody to impress.</small>
-      </p>
-    </div>
-  </section>
-
-  <!-- COMMON APPLICATION -->
-  <section class="common" id="common" aria-labelledby="ch">
-    <div class="stick">
-      <div class="copy">
-        <h2 id="ch">One application. <em>Same questions for everyone.</em></h2>
-        <p>Every student answers the same common application, like what their strengths are, without knowing what recruiters want to hear.</p>
-        <p>That keeps it fair whether or not you have connections, and it gives small and mid-sized businesses a vetted pipeline where every applicant can be compared on the same questions.</p>
-      </div>
-      <div class="form" id="form" aria-hidden="true">
-        <header><b>Common application</b><span id="pct">0% done</span></header>
-        <div class="q"><label>What are you good at?</label><div class="a" data-text="Explaining things and organizing people"></div></div>
-        <div class="q"><label>What do you want to try?</label><div class="a" data-text="Marketing or anything with design"></div></div>
-        <div class="q"><label>When are you free?</label><div class="a" data-text="June through August, weekday mornings"></div></div>
-        <div class="q"><label>What should we know about you?</label><div class="a" data-text="I run my school's DECA social media"></div></div>
-        <div class="progress"><i id="bar2"></i></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INDEX -->
-  <section class="index" aria-labelledby="ih">
-    <h2 id="ih">Counselors add new opportunities every week. Here's what you'll find.</h2>
-    <div class="rows">
-      <a class="row" href="#get"><strong>Internships</strong><span>Real work at local businesses, in person or remote</span></a>
-      <a class="row" href="#get"><strong>Scholarships</strong><span>Money for college, sorted by grade and interest</span></a>
-      <a class="row" href="#get"><strong>Summer programs</strong><span>Research, leadership and pre-college programs</span></a>
-      <a class="row" href="#get"><strong>Competitions</strong><span>Business, science and writing contests</span></a>
-      <a class="row" href="#get"><strong>Volunteering</strong><span>Service hours that actually mean something</span></a>
-    </div>
-  </section>
-
-  <!-- REVIEW -->
-  <section class="review" aria-label="A review from the App Store">
-    <blockquote>“Got my internship within 4 days.”</blockquote>
-    <cite>From an InternSync review on the App Store</cite>
-  </section>
-
-  <!-- AUDIENCES -->
-  <div class="aud" id="for">
-    <section aria-labelledby="bh">
-      <p class="who">For small and mid-sized businesses</p>
-      <h3 id="bh">Hire interns without sorting through polish.</h3>
-      <p>Every applicant answers the same questions, so you compare students on what they can do, not on who wrote the slickest profile.</p>
-      <a class="btn" href="mailto:support@internsync.net?subject=Posting%20an%20internship%20on%20InternSync">Post an internship</a>
-    </section>
-    <section aria-labelledby="sh">
-      <p class="who">For counselors, DECA, FBLA and NHS</p>
-      <h3 id="sh">Give your students one place to look.</h3>
-      <p>InternSync is free for students. Share it before deadlines pass and we'll send a flyer for your school or chapter.</p>
-      <a class="btn" href="mailto:support@internsync.net?subject=InternSync%20flyer%20for%20our%20students">Request a flyer</a>
-    </section>
   </div>
+  <figure><img id="heroImg" src="assets/hero.webp" alt="A student lying on a bench with a basketball as a pillow" width="900" height="820"><figcaption>Summer 2027 applications are opening now</figcaption></figure>
+</section>
 
-  <!-- FINAL -->
-  <section class="final" id="get" aria-labelledby="fh">
-    <div>
-      <h2 id="fh"><span>Summer 2027</span><span>is filling up.</span></h2>
-      <p>Download InternSync, fill out your common application once, and start swiping tonight.</p>
-      <div class="stores">
-        <a class="store" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-4 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V4h10v13z"/></svg>
-          <span><small>Free on the</small><b>App Store</b></span></a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.internsync.app">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 13.2a1.4 1.4 0 0 0 0-2.4L5.5 1.64A1 1 0 0 0 4 2.5z"/></svg>
-          <span><small>Free on</small><b>Google Play</b></span></a>
-      </div>
+<!-- EXPLODED VIEW -->
+<style>
+.ex{height:340vh;position:relative}
+.ex .st{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.ex h2{position:absolute;top:clamp(80px,12vh,130px);left:var(--pad);font:400 clamp(36px,4.6vw,70px)/1 var(--serif);letter-spacing:-.035em;max-width:11ch}
+.ex .note{position:absolute;bottom:6vh;left:var(--pad);max-width:34ch;font-size:15px;color:#55536a}
+.ph{position:relative;width:min(300px,62vw);aspect-ratio:9/19.3;transform-style:preserve-3d}
+.layer{position:absolute;left:0;right:0;transition:none;will-change:transform}
+.shell{inset:0;border-radius:44px;background:#0b0b16;box-shadow:0 50px 90px -40px rgba(20,20,46,.55)}
+.screen{inset:9px;border-radius:36px;background:#f7f6f2;overflow:hidden}
+.notch{top:18px;left:50%;width:31%;height:26px;margin-left:-15.5%;border-radius:20px;background:#0b0b16}
+.l-top{top:56px;left:20px;right:20px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:600;font-size:14px}
+.l-top b{display:block;font-size:15px}.l-top small{font-size:12px;color:#77768a}
+.l-search{top:108px;left:20px;right:20px;height:40px;border-radius:12px;background:#ebe8e0;font-size:13px;color:#88879a;display:flex;align-items:center;padding:0 14px}
+.l-card{top:168px;left:18px;right:18px;border-radius:20px;background:#fff;box-shadow:0 18px 30px -16px rgba(20,20,46,.35);overflow:hidden}
+.l-card img{height:130px;width:100%;object-fit:cover;filter:grayscale(1)}
+.l-card div{padding:12px 14px 14px}
+.l-card b{display:block;font-size:15px;letter-spacing:-.01em}
+.l-card small{font-size:12px;color:#77768a}
+.l-card .tg{display:flex;gap:5px;margin-top:8px}.l-card .tg i{font-style:normal;font-size:10.5px;padding:3px 8px;border-radius:20px;background:#eeebe3}
+.l-btns{bottom:78px;display:flex;justify-content:center;gap:18px}
+.l-btns span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 10px 20px -10px rgba(20,20,46,.4);font-size:20px}
+.l-btns span.s{background:var(--lime)}
+.l-tab{bottom:22px;left:22px;right:22px;height:40px;border-radius:14px;background:#ebe8e0;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#55536a}
+.saved{position:absolute;top:190px;left:34px;z-index:5;padding:5px 12px;border:3px solid #3f6b00;color:#3f6b00;border-radius:8px;font-weight:700;transform:rotate(-12deg);opacity:0}
+.tag{position:absolute;font-size:14px;line-height:1.35;max-width:190px;opacity:0;white-space:normal}
+.tag b{display:block;font-weight:600}
+.tag::before{content:"";position:absolute;top:9px;width:56px;height:1px;background:var(--ink)}
+.tag.r{left:calc(50% + min(150px,31vw) + 70px)}.tag.r::before{left:-66px}
+.tag.l{right:calc(50% + min(150px,31vw) + 70px);text-align:right}.tag.l::before{right:-66px}
+@media (max-width:860px){.tag{display:none}.ex h2{position:static;margin:0 0 20px}.ex .st{align-content:center;gap:0;padding:0 var(--pad)}.ex .note{position:static;margin-top:20px}}
+</style>
+<section class="ex" id="inside" aria-labelledby="exh">
+  <div class="st">
+    <h2 id="exh">Everything you need, in one swipe.</h2>
+    <div class="ph" id="ph" aria-hidden="true">
+      <div class="layer shell" data-z="0"></div>
+      <div class="layer screen" data-z="1"></div>
+      <div class="layer notch" data-z="2"></div>
+      <div class="layer l-top" data-z="3"><span class="av">SK</span><span><b>Hi, Shourya</b><small>12 new this week</small></span></div>
+      <div class="layer l-search" data-z="4">Search internships, scholarships</div>
+      <div class="layer l-card" data-z="6" id="exCard"><img src="assets/internships.webp" alt="" width="900" height="600" loading="lazy"><div><b>Marketing Intern</b><small>Local startup, Frisco TX</small><div class="tg"><i>Summer</i><i>Paid</i><i>In person</i></div></div></div>
+      <div class="layer l-btns" data-z="5"><span>✕</span><span>+</span><span class="s">✓</span></div>
+      <div class="layer l-tab" data-z="3"><span>Profile</span><span>Swipe</span><span>Tracker</span></div>
+      <div class="saved" id="exSaved">SAVED</div>
     </div>
-    <div class="phone"><img src="assets/app-preview.jpg" alt="The InternSync app showing an opportunity card with skip, add and save buttons" width="726" height="1568" loading="lazy"></div>
-  </section>
-</main>
+    <p class="tag l" style="top:28%"><b>Your common application</b>Answer once. It goes with every swipe.</p>
+    <p class="tag r" style="top:36%"><b>Checked by counselors</b>New opportunities added every week.</p>
+    <p class="tag l" style="top:62%"><b>Skip or save</b>Right saves it. Left skips it.</p>
+    <p class="tag r" style="top:70%"><b>Tracker</b>Every saved and sent application in one place.</p>
+    <p class="note">Sample screen. The real app adds new opportunities every week.</p>
+  </div>
+</section>
 
-<footer>
-  <span>© 2026 InternSync LLC, Frisco, Texas</span>
-  <nav><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav>
-</footer>
+<!-- BEFORE / AFTER DIVIDER -->
+<style>
+.ba{padding:clamp(80px,10vw,140px) var(--pad)}
+.ba h2{font:400 clamp(40px,6vw,96px)/.95 var(--serif);letter-spacing:-.04em;max-width:13ch;margin-bottom:18px}
+.ba>p{max-width:46ch;color:#c9c7d6;margin-bottom:40px}
+.cmp{position:relative;height:min(78svh,640px);border-radius:24px;overflow:hidden;user-select:none;touch-action:pan-y;--x:50%}
+.cmp .side{position:absolute;inset:0;padding:clamp(20px,3vw,40px)}
+.before{background:#d9d6cc;color:#5b5a66}
+.after{background:var(--ink2);clip-path:inset(0 0 0 var(--x));display:grid;place-items:center}
+.feed{display:grid;gap:12px;max-width:520px;filter:grayscale(1)}
+.post{background:#efece5;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;font-size:15px}
+.post i{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#c9c5ba}
+.post b{font-weight:500;color:#3e3d48}.post small{color:#8d8b97;font-size:13px}
+.lab{position:absolute;bottom:18px;font-size:13px;letter-spacing:.02em}
+.before .lab{left:22px}.after .lab{right:22px;color:var(--lime)}
+.acard{width:min(300px,70%);background:var(--ivory);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.acard img{height:150px;width:100%;object-fit:cover;filter:grayscale(1)}
+.acard div{padding:16px 18px 20px}.acard b{font-size:18px}.acard small{display:block;color:#66657a;font-size:13px;margin-top:2px}
+.handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;z-index:3}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--lime)}
+.handle button{position:absolute;top:50%;left:-26px;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);font:600 18px var(--sans);cursor:ew-resize}
+</style>
+<section class="ba dark" id="noise" aria-labelledby="bah">
+  <h2 id="bah">Drag the noise away.</h2>
+  <p>LinkedIn was built for adults with work history. InternSync has no feed and no followers, so there's nothing to post and nobody to impress. Just the opportunities.</p>
+  <div class="cmp" id="cmp">
+    <div class="side before" aria-hidden="true">
+      <div class="feed">
+        <div class="post"><i></i><b>Thrilled to announce my new role</b><small>Agree? Repost if this resonates</small></div>
+        <div class="post"><i></i><b>10 lessons from my CEO</b><small>Number 7 will surprise you</small></div>
+        <div class="post"><i></i><b>Humbled and honored</b><small>Promoted · 2,140 reactions</small></div>
+        <div class="post"><i></i><b>Who's hiring? Comment below</b><small>See more</small></div>
+      </div>
+      <span class="lab">Before: a social feed</span>
+    </div>
+    <div class="side after">
+      <div class="acard"><img src="assets/scholarships.webp" alt="" width="900" height="600" loading="lazy"><div><b>STEM Leaders Scholarship</b><small>Open to grades 9 to 12</small></div></div>
+      <span class="lab">After: InternSync</span>
+    </div>
+    <div class="handle" id="handle"><button aria-label="Move the divider. Use left and right arrow keys." id="hbtn">⇆</button></div>
+  </div>
+</section>
+
+<!-- COMMON APPLICATION -->
+<style>
+.ca{height:280vh;position:relative}
+.ca .st{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,90px);padding:80px var(--pad) 30px}
+.ca h2{font:400 clamp(44px,6.4vw,104px)/.92 var(--serif);letter-spacing:-.04em}
+.ca .copy p{max-width:42ch;color:#45445a;margin-top:22px}
+.form{background:#fff;border-radius:22px;padding:clamp(20px,2.6vw,34px);box-shadow:0 50px 80px -50px rgba(20,20,46,.5);max-width:500px;justify-self:end;width:100%}
+.form header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.form header b{font:italic 400 26px/1 var(--serif)}.form header span{font-size:13px;color:#77768a}
+.q{padding:12px 0;border-top:1px solid #ebe7de}
+.q label{display:block;font-size:13px;color:#77768a;margin-bottom:4px}
+.q .a{min-height:1.5em;font-weight:500}
+.q .a::after{content:"";display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:2px;opacity:var(--c,0)}
+.bar2{height:4px;border-radius:4px;background:#ebe7de;margin-top:14px;overflow:hidden}.bar2 i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+.done{display:inline-block;margin-top:14px;font-size:13px;padding:5px 12px;border-radius:20px;background:var(--lime);opacity:var(--d,0)}
+@media (max-width:860px){.ca .st{grid-template-columns:1fr;align-content:center;padding-top:76px}.ca .copy p{display:none}.form{justify-self:stretch}}
+</style>
+<section class="ca" id="common" aria-labelledby="cah">
+  <div class="st">
+    <div class="copy"><h2 id="cah">Same questions. For everyone.</h2>
+      <p>Every student answers the same common application, like what their strengths are, without knowing what recruiters want to hear. That limits bias, and it gives small and mid-sized businesses a vetted pipeline where every applicant is compared on the same questions.</p></div>
+    <div class="form" aria-hidden="true">
+      <header><b>Common application</b><span id="pct">0%</span></header>
+      <div class="q"><label>What are you good at?</label><div class="a" data-t="Explaining things and organizing people"></div></div>
+      <div class="q"><label>What do you want to try?</label><div class="a" data-t="Marketing, or anything with design"></div></div>
+      <div class="q"><label>When are you free?</label><div class="a" data-t="June through August, weekday mornings"></div></div>
+      <div class="q"><label>Anything else?</label><div class="a" data-t="I run my school's DECA social media"></div></div>
+      <div class="bar2"><i id="bar2"></i></div><span class="done" id="done">Sent to every opportunity you save</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE ACCORDION -->
+<style>
+.acc{padding:clamp(80px,10vw,140px) var(--pad)}
+.acc h2{font:400 clamp(40px,6vw,96px)/.95 var(--serif);letter-spacing:-.04em;margin-bottom:12px}
+.acc>p{color:#b9b7c8;max-width:44ch;margin-bottom:40px}
+.panels{display:flex;gap:10px;height:min(70svh,600px)}
+.pn{position:relative;flex:1;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#222;color:var(--ivory);text-align:left;transition:flex .7s cubic-bezier(.2,.8,.2,1)}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62);transition:filter .6s,transform .9s}
+.pn.on{flex:4.2}
+.pn.on img{filter:grayscale(.15) brightness(.78);transform:scale(1.04)}
+.pn .t{position:absolute;left:20px;bottom:20px;right:20px}
+.pn b{display:block;font:400 clamp(26px,3vw,46px)/1 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.pn .t>span{display:block;max-width:34ch;margin-top:10px;font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .4s .2s,transform .4s .2s}
+.pn.on .t>span{opacity:1;transform:none}
+.pn:not(.on) .t>span{display:none}
+.pn:not(.on) b{writing-mode:vertical-rl;transform:rotate(180deg)}
+@media (max-width:760px){.panels{flex-direction:column;height:auto}.pn,.pn.on{height:84px;flex:none;transition:height .6s}.pn.on{height:340px}.pn:not(.on) b{writing-mode:horizontal-tb;transform:none}}
+</style>
+<section class="acc dark" aria-labelledby="acch">
+  <h2 id="acch">What you'll find.</h2>
+  <p>Counselors add new opportunities every week. Tap one to open it.</p>
+  <div class="panels" id="panels">
+    <button class="pn on" aria-expanded="true"><img src="assets/internships.webp" alt="" loading="lazy"><span class="t"><b>Internships</b><span>Real work at local businesses, in person or remote, sorted for high school students.</span></span></button>
+    <button class="pn" aria-expanded="false"><img src="assets/scholarships.webp" alt="" loading="lazy"><span class="t"><b>Scholarships</b><span>Money for college, filtered by your grade and interests.</span></span></button>
+    <button class="pn" aria-expanded="false"><img src="assets/programs.webp" alt="" loading="lazy"><span class="t"><b>Summer programs</b><span>Research, leadership and pre-college programs, with deadlines up front.</span></span></button>
+    <button class="pn" aria-expanded="false"><img src="assets/competitions.webp" alt="" loading="lazy"><span class="t"><b>Competitions</b><span>Business, science and writing contests where you can actually stand out.</span></span></button>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<style>
+.rv{padding:clamp(90px,12vw,170px) var(--pad)}
+.rv q{display:block;font:italic 400 clamp(52px,9.5vw,160px)/.9 var(--serif);letter-spacing:-.045em;max-width:12ch;quotes:"“" "”"}
+.rv q::after{content:close-quote}
+.rv q::before{content:open-quote}
+.rv mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit}
+.rv p{margin-top:26px;color:#66657a;font-size:15px}
+</style>
+<section class="rv" aria-label="A review from the App Store"><q>Got my internship within <mark>4 days.</mark></q><p>From an InternSync review on the App Store</p></section>
+
+<!-- AUDIENCES -->
+<style>
+.aud{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.aud>div{padding:clamp(60px,8vw,120px) var(--pad)}
+.aud>div+div{border-left:1px solid var(--line)}
+.aud small{display:block;color:#77768a;font-size:15px;margin-bottom:14px}
+.aud h3{font:400 clamp(34px,4vw,60px)/1 var(--serif);letter-spacing:-.035em;max-width:12ch;margin-bottom:18px}
+.aud p{max-width:40ch;color:#45445a}
+.aud .mail{display:inline-block;margin-top:24px;padding:13px 22px;border-radius:999px;background:var(--ink);color:var(--ivory);text-decoration:none;font-weight:500}
+.aud .mail:hover{background:#000}
+@media (max-width:860px){.aud{grid-template-columns:1fr}.aud>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="aud" id="for" aria-label="For businesses and schools">
+  <div><small>For small and mid-sized businesses</small><h3>Hire interns without sorting through polish.</h3><p>Every applicant answers the same questions, so you compare students on what they can do, not on who wrote the slickest profile.</p><a class="mail" href="mailto:support@internsync.net?subject=Posting%20an%20internship%20on%20InternSync">Post an internship</a></div>
+  <div><small>For counselors, DECA, FBLA and NHS</small><h3>Give your students one place to look.</h3><p>InternSync is free for students. Share it before deadlines pass and we'll send a flyer for your school or chapter. Email support@internsync.net.</p><a class="mail" href="mailto:support@internsync.net?subject=InternSync%20flyer%20for%20our%20students">Request a flyer</a></div>
+</section>
+
+<!-- FINAL + GIANT WORDMARK -->
+<style>
+.fin{padding:clamp(90px,11vw,150px) var(--pad) 0;overflow:hidden}
+.fin .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:30px}
+.fin h2{font:400 clamp(44px,6vw,96px)/.95 var(--serif);letter-spacing:-.04em;max-width:12ch}
+.fin .phone{width:min(230px,52vw);border-radius:36px;padding:8px;background:#05050d;transform:rotate(5deg) translateY(30px)}
+.fin .phone img{border-radius:29px}
+.word{font:400 clamp(80px,21.5vw,380px)/.78 var(--serif);letter-spacing:-.065em;white-space:nowrap;margin-top:60px;transform:translateY(calc((1 - var(--w,0))*30%));color:var(--ivory)}
+.word span{color:var(--lime)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:26px var(--pad) 34px;font-size:14px;color:#a9a7b8;border-top:1px solid var(--lined)}
+footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{color:var(--ivory)}
+</style>
+<section class="fin dark" id="get" aria-labelledby="finh">
+  <div class="row">
+    <div><h2 id="finh">Summer 2027 is filling up.</h2>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-4 20.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V4h10v13z"/></svg><span><small>Free on the</small><b>App Store</b></span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.internsync.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86L21 13.2a1.4 1.4 0 0 0 0-2.4L5.5 1.64A1 1 0 0 0 4 2.5z"/></svg><span><small>Free on</small><b>Google Play</b></span></a>
+      </div></div>
+    <div class="phone"><img src="assets/app-preview.jpg" alt="The real InternSync app showing an opportunity card" width="726" height="1568" loading="lazy"></div>
+  </div>
+  <div class="word" id="word" aria-hidden="true">InternSync<span>.</span></div>
+</section>
+</main>
+<footer class="dark"><span>© 2026 InternSync LLC, Frisco, Texas</span><nav><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav></footer>
 
 <script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.getElementById('bar');
-  addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 40), {passive:true});
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => t<.5 ? 4*t*t*t : 1-((-2*t+2)**3)/2;
 
-  /* ---------- swipe deck ---------- */
-  const DATA = [
-    {t:'Marketing Intern', m:'Local startup in Frisco, TX', tags:['Summer','Paid','In person'], art:['#4361EE','#14142E'], w:'Marketing'},
-    {t:'STEM Leaders Scholarship', m:'Open to grades 9 to 12', tags:['Scholarship','Essay'], art:['#17352D','#3f7a63'], w:'Scholarship'},
-    {t:'Summer Research Program', m:'University lab, six weeks', tags:['Research','Application'], art:['#5b2a6e','#14142E'], w:'Research'},
-    {t:'Business Pitch Competition', m:'For high school founders', tags:['Competition','Teams'], art:['#b4532a','#14142E'], w:'Compete'},
-    {t:'Hospital Volunteer', m:'Weekend shifts', tags:['Volunteer','Service hours'], art:['#2a5f8f','#17352D'], w:'Volunteer'}
-  ];
-  const deck = document.getElementById('deck'), tally = document.getElementById('tally');
-  let saved = 0, seen = 0;
+/* preloader */
+const pre = $('pre');
+if (!reduce) { addEventListener('load', () => setTimeout(() => pre.classList.add('gone'), 900)); setTimeout(() => pre.classList.add('gone'), 2600); }
 
-  function makeCard(d, i){
-    const c = document.createElement('article');
-    c.className = 'card'; c.setAttribute('aria-label', d.t + ', ' + d.m);
-    c.innerHTML = `<div class="art" style="background:linear-gradient(135deg,${d.art[0]},${d.art[1]})"><span>${d.w}</span></div>
-      <div class="body"><h3>${d.t}</h3><p class="meta">${d.m}</p><div class="tags">${d.tags.map(x=>`<i>${x}</i>`).join('')}</div></div>
-      <div class="stamp save">SAVED</div><div class="stamp skip">SKIP</div>`;
-    return c;
-  }
-  function layout(){
-    [...deck.querySelectorAll('.card')].forEach((c,i,arr)=>{
-      const depth = arr.length - 1 - i;
-      c.style.transform = `translateY(${depth*12}px) scale(${1-depth*.045})`;
-      c.style.opacity = depth > 2 ? 0 : 1;
-      c.style.zIndex = i;
-      c.tabIndex = depth === 0 ? 0 : -1;
-    });
-  }
-  function build(){
-    deck.innerHTML = `<div class="deck-empty"><div><b>That's the whole idea.</b>Your real feed has new opportunities every week.<br><button class="ctl" id="again" aria-label="Shuffle the sample cards again" style="width:auto;height:auto;padding:10px 18px;border-radius:999px;display:inline-block">Shuffle again</button></div></div>`;
-    [...DATA].reverse().forEach(d => deck.appendChild(makeCard(d)));
-    layout(); bindTop();
-    document.getElementById('again').onclick = () => { saved = 0; seen = 0; tally.textContent = 'Try it out'; build(); };
-  }
-  function top(){ const cs = deck.querySelectorAll('.card'); return cs[cs.length-1]; }
-  function fly(card, dir){
-    if(!card) return;
-    seen++; if(dir > 0) saved++;
-    tally.innerHTML = saved ? `<b>${saved} saved</b> of ${seen}` : `Skipped ${seen}`;
-    card.querySelector(dir>0?'.save':'.skip').style.opacity = 1;
-    card.style.transform = `translate(${dir*140}%, -6%) rotate(${dir*24}deg)`;
-    card.style.opacity = 0;
-    setTimeout(()=>{ card.remove(); layout(); bindTop(); }, reduce ? 0 : 380);
-  }
-  function bindTop(){
-    const c = top(); if(!c || c.dataset.bound) return; c.dataset.bound = 1;
-    let sx=0, sy=0, dx=0, active=false;
-    c.addEventListener('pointerdown', e => { active=true; sx=e.clientX; sy=e.clientY; dx=0; c.setPointerCapture(e.pointerId); c.classList.add('dragging'); });
-    c.addEventListener('pointermove', e => {
-      if(!active) return; dx = e.clientX - sx; const dy = (e.clientY - sy)*.25;
-      c.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
-      c.querySelector('.save').style.opacity = Math.max(0, Math.min(1, dx/90));
-      c.querySelector('.skip').style.opacity = Math.max(0, Math.min(1, -dx/90));
-    });
-    const end = () => { if(!active) return; active=false; c.classList.remove('dragging');
-      if(Math.abs(dx) > 100) fly(c, Math.sign(dx));
-      else { c.querySelector('.save').style.opacity = 0; c.querySelector('.skip').style.opacity = 0; layout(); } };
-    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
-    c.addEventListener('keydown', e => { if(e.key==='ArrowRight') fly(c,1); if(e.key==='ArrowLeft') fly(c,-1); });
-  }
-  document.getElementById('yes').onclick = () => fly(top(), 1);
-  document.getElementById('no').onclick  = () => fly(top(), -1);
-  build();
+/* before/after divider */
+const cmp = $('cmp'); let dragging = false;
+const setX = p => cmp.style.setProperty('--x', clamp(p, .04, .96) * 100 + '%');
+const fromEvent = e => { const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width); };
+cmp.addEventListener('pointerdown', e => { dragging = true; cmp.setPointerCapture(e.pointerId); fromEvent(e); });
+cmp.addEventListener('pointermove', e => dragging && fromEvent(e));
+cmp.addEventListener('pointerup', () => dragging = false);
+cmp.addEventListener('pointercancel', () => dragging = false);
+$('hbtn').addEventListener('keydown', e => {
+  const cur = parseFloat(getComputedStyle(cmp).getPropertyValue('--x')) / 100 || .5;
+  if (e.key === 'ArrowLeft') { setX(cur - .05); e.preventDefault(); }
+  if (e.key === 'ArrowRight') { setX(cur + .05); e.preventDefault(); }
+});
 
-  /* ---------- scroll scenes ---------- */
-  const list = document.getElementById('noiseList');
-  const noise = document.getElementById('noise'), items = [...document.querySelectorAll('#noiseList li')], answer = document.getElementById('answer');
-  const common = document.getElementById('common'), answers = [...document.querySelectorAll('.q .a')], pct = document.getElementById('pct'), bar2 = document.getElementById('bar2');
-  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+/* accordion */
+const pns = [...document.querySelectorAll('.pn')];
+pns.forEach(p => p.addEventListener('click', () => pns.forEach(q => { const on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-expanded', on); })));
 
-  function frame(){
-    const p = prog(noise);
-    items.forEach((li,i) => {
-      const a = (i / items.length) * .6, x = Math.min(1, Math.max(0, (p - a) / .12));
-      li.style.setProperty('--x', x);
-      li.style.color = x > .99 ? '#cfc9bc' : '';
-    });
-    const o = Math.min(1, Math.max(0, (p - .68) / .18));
-    answer.style.setProperty('--o', o);
-    list.style.opacity = 1 - o * .9;
-    list.style.transform = `translateY(${-o * 6}vh)`;
+/* scroll-driven scenes */
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const ex = $('inside'), layers = [...document.querySelectorAll('.layer')], tags = [...document.querySelectorAll('.tag')], saved = $('exSaved'), exCard = $('exCard');
+const ca = $('common'), ans = [...document.querySelectorAll('.q .a')];
+const heroImg = $('heroImg'), word = $('word'), fin = $('get');
+const spread = { 0:-150, 1:-110, 2:-60, 3:60, 4:100, 5:150, 6:210 };
 
-    const q = prog(common), total = answers.length;
-    answers.forEach((el,i) => {
-      const t = el.dataset.text, local = Math.min(1, Math.max(0, (q * 1.15 - i/total) * total));
-      el.textContent = t.slice(0, Math.round(t.length * local));
-      el.style.setProperty('--caret', local > 0 && local < 1 ? 1 : 0);
-    });
-    const done = Math.round(Math.min(1, q * 1.15) * 100);
-    pct.textContent = done + '% done'; bar2.style.setProperty('--p', done/100);
-  }
-  if(reduce){
-    items.forEach(li => li.style.setProperty('--x', 1)); answer.style.setProperty('--o', 1);
-    answers.forEach(el => el.textContent = el.dataset.text); pct.textContent = '100% done'; bar2.style.setProperty('--p', 1);
-  } else {
-    let ticking = false;
-    addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, {passive:true});
-    addEventListener('resize', frame); frame();
-  }
-})();
+function frame () {
+  /* hero parallax */
+  heroImg.style.setProperty('--hp', clamp(scrollY / innerHeight));
+
+  /* exploded view: apart (0 to .45), hold, back together (.6 to .8), swipe (.85 to 1) */
+  const p = prog(ex);
+  const apart = ease(clamp(p / .4)) * (1 - ease(clamp((p - .6) / .2)));
+  const narrow = innerWidth < 860;
+  layers.forEach(l => {
+    const z = +l.dataset.z, d = spread[z] * apart * (narrow ? .55 : 1);
+    l.style.transform = `perspective(1400px) rotateX(${apart * 52}deg) rotateZ(${-apart * 18}deg) translateZ(${d}px)`;
+  });
+  tags.forEach((t, i) => { const v = clamp((apart - .55 - i * .08) / .25); t.style.opacity = v; t.style.transform = `translateY(${(1 - v) * 12}px)`; });
+  const sw = ease(clamp((p - .84) / .13));
+  if (sw > 0) { exCard.style.transform = `translate(${sw * 130}%, ${-sw * 8}%) rotate(${sw * 22}deg)`; }
+  saved.style.opacity = clamp((p - .84) / .06) * (1 - clamp((p - .97) / .03));
+
+  /* common application */
+  const q = prog(ca), n = ans.length;
+  ans.forEach((a, i) => { const t = a.dataset.t, k = clamp((q * 1.2 - i / n) * n); a.textContent = t.slice(0, Math.round(t.length * k)); a.style.setProperty('--c', k > 0 && k < 1 ? 1 : 0); });
+  const done = clamp(q * 1.2); $('pct').textContent = Math.round(done * 100) + '%'; $('bar2').style.setProperty('--p', done); $('done').style.setProperty('--d', done >= 1 ? 1 : 0);
+
+  /* giant wordmark rises in */
+  const r = fin.getBoundingClientRect(); word.style.setProperty('--w', clamp(1 - (r.bottom - innerHeight) / (innerHeight * .9)));
+}
+if (reduce) {
+  ans.forEach(a => a.textContent = a.dataset.t); $('pct').textContent = '100%'; $('bar2').style.setProperty('--p', 1); $('done').style.setProperty('--d', 1); word.style.setProperty('--w', 1);
+  tags.forEach(t => t.style.opacity = 1);
+} else {
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+}
+}
 </script>
 </body>
 </html>
