@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InternSync | Internships, scholarships and opportunities for high school students</title>
-<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on the real downtown Chicago in 3D at sunset with giant type behind the skyline, and scrolling flies you down Jackson Boulevard into the sun. Below are the common application, a swipeable copy of the real app with sample listings, a giant list of year-round opportunity types, and sections for businesses and schools.">
+<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on downtown Dallas in 3D at sunrise, seen from across the Trinity River, with Reunion Tower, Bank of America Plaza and the Margaret Hunt Hill Bridge. Pointing at a tower names it, clicking lights up the windows, and scrolling flies you down Main Street into the sun. Below are a game where you pick a student from blind answers to the common application, a swipeable copy of the real app with sample listings, a wall of social media noise you sweep away, year-round opportunity types, and sections for businesses and schools.">
 <meta name="description" content="InternSync is a free app for high school students. Fill out one common application, then swipe through internships, scholarships, competitions and programs all year long.">
 <meta property="og:title" content="InternSync | Find your way in">
 <meta property="og:description" content="One common application for internships, scholarships, competitions and more, all year long. Free to download.">
@@ -46,6 +46,9 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 .go{display:flex;gap:12px;flex:none}
 #line{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:9svh;font-size:clamp(50px,9vw,170px);max-width:11ch;opacity:0}
 #line::before{content:"";position:absolute;z-index:-1;inset:-14vw -16vw -30vw -20vw;background:radial-gradient(closest-side,rgba(10,10,10,.92) 45%,transparent)}
+#tag{position:absolute;z-index:3;left:0;top:0;padding:7px 12px 8px;background:var(--soft);color:var(--jet);font-weight:600;font-size:15px;line-height:1;white-space:nowrap;border-radius:3px;opacity:0;transition:opacity .15s;pointer-events:none}#tag.on{opacity:1}#tag::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:18px;background:var(--soft)}
+#hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(clamp(24px,5svh,52px) + 96px);text-align:center;font-size:15px;color:var(--soft);transition:opacity .4s;pointer-events:none}#hint b{font-weight:600}#hint .t{display:none}#hint.gone{opacity:0!important}
+@media (hover:none){#hint .m{display:none}#hint .t{display:inline}}@media (max-width:760px){#hint{text-align:left;left:var(--pad);bottom:calc(clamp(24px,5svh,52px) + 196px)}#hint b{display:none}}
 #front{position:absolute;inset:0;z-index:4;background:var(--flame);clip-path:circle(0)}
 @media (max-width:760px){h2{font-size:17.4vw}.stage::after{inset:64% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.88) 45%)}.hero h1{font-size:min(37vw,21svh)}.hero h1 .w{display:block}#intro{flex-direction:column;align-items:stretch;gap:20px}.go .btn{flex:1;padding:0 12px}.hero{height:360svh}}
 @media (prefers-reduced-motion:reduce){.hero{height:100svh}#line,#front{display:none}}
@@ -71,6 +74,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
       <p>Internships, scholarships, competitions and programs for high school students, all year long and all in one app.</p>
       <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Google Play</a></div>
     </div>
+    <p id="hint"><b>Downtown Dallas, from across the Trinity.</b> <span class="m">Point at a tower. Click to light it up.</span><span class="t">Tap a tower.</span></p>
+    <div id="tag" aria-hidden="true"></div>
     <p class="huge" id="line">Your first internship is down here</p>
     <div id="front"></div>
   </div>
@@ -87,7 +92,22 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 .ask li{font-size:clamp(19px,1.6vw,24px);line-height:1.4}
 .ask li b{display:block;font-weight:600;margin-bottom:10px}
 .ask small{display:block;margin-top:34px;font-size:15px}
-@media (max-width:760px){.apply .why,.ask ul{grid-template-columns:1fr}}
+.again{margin-left:8px;padding:6px 14px;border:2px solid var(--jet);border-radius:4px;background:none;font-weight:600;font-size:16px;cursor:pointer}.again:hover{background:var(--jet);color:var(--soft)}
+.ask .k{font-weight:600;font-size:17px;margin-bottom:14px}
+.ask h3{margin-bottom:18px}
+.ask .how{font-size:clamp(19px,1.75vw,27px);font-weight:500;min-height:2.8em;max-width:46ch;margin-bottom:clamp(20px,2.4vw,36px)}
+#ans li{display:flex}
+#ans button{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-align:left;min-height:240px;padding:26px;border:3px solid var(--jet);border-radius:6px;background:none;cursor:pointer;font-size:clamp(20px,1.7vw,26px);line-height:1.3;font-weight:500;transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s,color .2s,opacity .3s}
+#ans button:hover{transform:translateY(-8px) rotate(-1deg);background:var(--jet);color:var(--soft)}
+#ans i{font-style:normal;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+#ans i::after{content:"Pick me"}
+#ans.done button{cursor:default;opacity:.45;transform:none!important}#ans.done button:hover{background:none;color:inherit}
+#ans.done .win{opacity:1;background:var(--jet);color:var(--soft);transform:rotate(-1.5deg) scale(1.03)!important}
+#ans.done i::after{content:""}#ans.done .win i::after{content:"Your pick"}
+#mine{margin-top:clamp(30px,3.4vw,52px)}#mine label{display:block;font-weight:600;margin-bottom:10px}
+#mine div{display:flex;gap:10px;max-width:760px}#my{flex:1;min-height:54px;padding:0 18px;border:3px solid var(--jet);border-radius:4px;background:none;font:500 19px var(--text);color:var(--jet)}#my::placeholder{color:rgba(10,10,10,.55)}
+@media (max-width:760px){#ans button{min-height:0}#mine div{flex-direction:column}}
+@media (max-width:1000px){.apply .why,.ask ul{grid-template-columns:1fr}}
 </style>
 <section class="flame apply" id="apply" aria-labelledby="ah">
   <h2 id="ah">One application for all of it</h2>
@@ -95,14 +115,16 @@ h2{font-size:clamp(64px,13.2vw,250px)}
     <p>You fill out the InternSync common application once. After that, applying doesn't mean starting over every time.</p>
     <p>Every student gets the same questions, which takes a lot of the bias out of it. It's a fair game, so let the best student win.</p>
   </div>
-  <div class="ask">
+  <div class="ask" id="ask">
+    <p class="k">Every student gets the same question</p>
     <h3>What are your strengths?</h3>
-    <ul>
-      <li><b>A sophomore</b>I'm the one who ends up organizing the group project, and I actually like it.</li>
-      <li><b>A junior</b>I can explain hard things simply. I tutor algebra twice a week.</li>
-      <li><b>A senior</b>I don't quit on a problem. I rebuilt our robot's arm four times.</li>
-    </ul>
-    <small>Sample answers, to show how it works.</small>
+    <p class="how" id="how" aria-live="polite">You're the business now. Pick the student you'd want to meet.</p>
+    <ul id="ans"></ul>
+    <form id="mine">
+      <label for="my">Or put your own answer in the pile</label>
+      <div><input id="my" maxlength="110" autocomplete="off" placeholder="I'm good at..."><button class="btn jet">Add mine</button></div>
+    </form>
+    <small>Sample answers, to show how it works. What you type stays on this page and is never saved or sent.</small>
   </div>
 </section>
 
@@ -188,9 +210,21 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 @media (max-width:760px){.find li{grid-template-columns:1fr;gap:4px}.find li b{font-size:16.4vw}.find li span{opacity:1}}
 @media (prefers-reduced-motion:reduce){.find li{color:var(--soft)}.find li span{opacity:1}}
 </style>
-<section class="quiet" aria-labelledby="qh">
+<style>
+.quiet{position:relative;overflow:hidden}
+.quiet h2,.quiet>p{position:relative;z-index:1}
+#hush{position:relative;z-index:3;margin-top:28px}#hush[hidden]{display:none}
+.noise{position:absolute;inset:0;z-index:2;pointer-events:none}
+.noise span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:14px;background:#262322;border:1px solid #46413d;color:#c9c2ba;font-size:clamp(15px,1.5vw,23px);font-weight:500;white-space:nowrap;box-shadow:0 14px 30px -12px #000;will-change:transform}
+.noise span::before{content:"";width:1.7em;height:1.7em;border-radius:50%;background:#4a4541;flex:none}
+.noise span.n::before{border-radius:6px;background:var(--stone)}
+@media (prefers-reduced-motion:reduce){.noise,#hush{display:none}}
+</style>
+<section class="quiet" id="quiet" aria-labelledby="qh">
+  <div class="noise" id="noise" aria-hidden="true"></div>
   <h2 id="qh"><span>No feed.</span><span>No followers.</span><span>No noise.</span></h2>
   <p>LinkedIn was built for people who already have a career, and you have to scroll past everyone else's to find anything. InternSync only shows you opportunities.</p>
+  <button class="btn" id="hush">Clear the noise</button>
 </section>
 <section class="find" id="find" aria-labelledby="fh">
   <h3 id="fh">What you'll find instead, all year long</h3>
@@ -271,7 +305,7 @@ const LIST = [
   ['internship', '#8b5cf6', 'Internship', 'Marketing Intern', 'Local business • Frisco, TX', '$15 an hour', ['Part-time', 'On-site', 'Fall'], 'Help plan posts, write captions and track what people click on. A few afternoons a week after school, working right next to the owner.'],
   ['scholarship', '#3b82f6', 'Scholarship', 'STEM Scholarship', 'Community foundation • Online', '$2,500 award', ['Merit-based', 'Grades 9 to 12', 'Spring'], 'For students who build things, in class or in the garage. Send your common application and a short note about a project you finished.'],
   ['volunteer', '#f97316', 'Extracurricular', 'Reading Tutor', 'Elementary school • On-site', 'Volunteer hours', ['Weekly', 'Beginner friendly', 'All year'], 'Read with second and third graders one afternoon a week. No experience needed, and the hours count toward service requirements.'],
-  ['program', '#f97316', 'Extracurricular', 'City Design Program', 'University campus • Chicago, IL', 'Free to attend', ['Six weeks', 'Portfolio', 'Summer'], 'Spend six weeks learning how a city gets drawn, then design a block of your own with a small team and present it at the end.']
+  ['program', '#f97316', 'Extracurricular', 'City Design Program', 'University campus • Dallas, TX', 'Free to attend', ['Six weeks', 'Portfolio', 'Summer'], 'Spend six weeks learning how a city gets drawn, then design a block of your own with a small team and present it at the end.']
 ];
 const deck = $('deck'), tally = $('tally'), sheet = $('sheet'), start = tally.textContent; let saved = 0;
 const cards = () => [...deck.querySelectorAll('.card:not(.gone)')], topCard = () => cards().pop();
@@ -319,8 +353,66 @@ sheet.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); if (e.k
 $('more').onclick = info;
 $('yes').onclick = () => send(topCard(), 1); $('no').onclick = () => send(topCard(), -1);
 build();
+
+/* fair game: the visitor plays the business and picks from answers alone */
+const ANS = [['A sophomore', "I'm the one who ends up organizing the group project, and I actually like it."], ['A junior', 'I can explain hard things simply. I tutor algebra twice a week.'], ['A senior', "I don't quit on a problem. I rebuilt our robot's arm four times."]];
+const ans = $('ans'), how = $('how'), first = how.textContent; let pile = ANS.map(a => [...a]);
+function deal() {
+  ans.className = ''; ans.innerHTML = '';
+  pile.map(a => [Math.random(), a]).sort((a, b) => a[0] - b[0]).forEach(([, [who, text]], i) => {
+    const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('span'), t = document.createElement('i');
+    s.textContent = text; t.textContent = 'Student ' + (i + 1); b.append(s, t); b.who = who; li.append(b); ans.append(li);
+    b.onclick = () => {
+      if (ans.classList.contains('done')) return;
+      ans.classList.add('done'); b.classList.add('win');
+      ans.querySelectorAll('button').forEach(x => x.lastChild.textContent = x.who);
+      how.innerHTML = (b.who === 'You' ? 'You picked your own. Fair enough. ' : '') + 'You chose on the answer alone. No name, no school, no follower count. It\'s a fair game, so let the best student win. <button class="again" id="redo">Deal again</button>';
+      $('redo').onclick = () => { how.textContent = first; deal(); };
+    };
+  });
+  ans.style.gridTemplateColumns = innerWidth > 1000 ? `repeat(${pile.length},1fr)` : '';
+}
+deal();
+$('mine').onsubmit = e => {
+  e.preventDefault(); const v = $('my').value.trim(); if (v.length < 3) { $('my').focus(); return; }
+  pile = [...ANS.map(a => [...a]), ['You', v]]; $('my').value = ''; how.textContent = 'Yours is in the pile. Same question, same chance as everyone else. Now pick.'; deal();
+};
+
+/* noise: everything InternSync leaves out, in your way until you sweep it off */
+const quiet = $('quiet'), noise = $('noise'), hush = $('hush');
+const JUNK = ['Thrilled to announce...', 'Humbled and honored', '12,481 followers', 'Agree?', '10 things my dog taught me about sales', 'Congrats on the work anniversary', 'Like  Comment  Repost', "I'm excited to share", 'Thoughts?', 'Sponsored', '47 new notifications', 'People you may know', 'Open to work', 'See who viewed your profile', 'Hustle harder', 'Top voice', 'Repost if you agree', '500+ connections', 'Your post got 3 impressions', 'Promoted'];
+if (!reduce) {
+  const bits = JUNK.map((t, i) => { const el = document.createElement('span'); el.textContent = t; if (i % 3 === 2) el.className = 'n'; noise.append(el); return { el, x: 0, y: 0, vx: 0, vy: 0, r: (i % 5 - 2) * 3, hx: 0, hy: 0, w: 0, h: 0, out: false }; });
+  let W = 0, H = 0, mx = -999, my = -999, cleared = false, live = false, t0 = 0;
+  const place = () => {
+    W = quiet.clientWidth; H = quiet.clientHeight;
+    bits.forEach((b, i) => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; const c = i % 4, row = Math.floor(i / 4); b.hx = (c + .5) / 4 * W + ((i * 37) % 90 - 45) - b.w / 2; b.hy = H * (.1 + row * .17) + ((i * 53) % 50 - 25); b.hx = Math.max(8, Math.min(W - b.w - 8, b.hx)); if (!live) { b.x = b.hx; b.y = b.hy; } });
+  };
+  const step = now => {
+    if (!live) return; const t = now / 1000; let gone = 0;
+    for (const b of bits) {
+      if (cleared) { b.vy += .9; } else {
+        const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy);
+        if (d < 190) { const f = (190 - d) / 190 * 3.2; b.vx += dx / (d || 1) * f; b.vy += dy / (d || 1) * f; b.out = b.out || d < 120; }
+        if (!b.out) { b.vx += (b.hx - b.x) * .004; b.vy += (b.hy + Math.sin(t * .8 + b.hx) * 10 - b.y) * .004; }
+        b.vx *= .94; b.vy *= .94;
+      }
+      b.x += b.vx; b.y += b.vy; if (b.out) b.r += b.vx * .25;
+      if (b.x < -b.w - 40 || b.x > W + 40 || b.y < -b.h - 40 || b.y > H + 40) gone++;
+      b.el.style.transform = `translate(${b.x}px,${b.y}px) rotate(${b.r}deg)`;
+    }
+    if (gone === bits.length) { live = false; noise.remove(); hush.hidden = true; return; }
+    if (!cleared && bits.every(b => b.out)) clear();
+    requestAnimationFrame(step);
+  };
+  const clear = () => { if (cleared) return; cleared = true; hush.hidden = true; bits.forEach((b, i) => { b.out = true; b.vx = (b.x + b.w / 2 - W / 2) / W * 26 + (i % 2 ? 4 : -4); b.vy = -8 - (i % 5) * 2; }); };
+  quiet.addEventListener('pointermove', e => { const r = quiet.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  quiet.addEventListener('pointerleave', () => { mx = my = -999; });
+  hush.onclick = clear; place(); addEventListener('resize', place);
+  new IntersectionObserver(([en]) => { if (en.isIntersecting && !live && noise.isConnected) { live = true; requestAnimationFrame(step); } else if (!en.isIntersecting) live = false; }).observe(quiet);
+} else hush.hidden = true;
 }
 </script>
-<script type="module" src="city.js"></script>
+<script type="module" src="dallas.js"></script>
 </body>
 </html>
