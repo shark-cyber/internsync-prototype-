@@ -31,8 +31,8 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 
 /* city stages */
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--jet);--sx:50vw;--sy:42svh}
-.sky{position:absolute;inset:0;background:radial-gradient(circle at var(--sx) var(--sy),rgba(255,79,24,.62) 0,rgba(255,79,24,.3) 34vmax,rgba(255,79,24,0) 68vmax)}
-.sky::before{content:"";position:absolute;left:var(--sx);top:var(--sy);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:var(--flame);--d:min(66svh,88vw)}
+.sky{position:absolute;inset:0;background:linear-gradient(to bottom,#0a0a0a 0,#0a0a0a calc(var(--sy) - 34svh),#1c0a05 calc(var(--sy) - 18svh),#5e1c07 calc(var(--sy) - 2svh),#c23a0e calc(var(--sy) + 13svh),#ff4f18 calc(var(--sy) + 27svh))}
+
 .gl,.gl canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .gl{pointer-events:none}
 .stage::after{content:"";position:absolute;inset:68% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.8) 80%);pointer-events:none}
