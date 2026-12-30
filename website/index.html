@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InternSync | Internships, scholarships and opportunities for high school students</title>
-<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on downtown Dallas in 3D at sunrise, seen from across the Trinity River, with Reunion Tower, Bank of America Plaza and the Margaret Hunt Hill Bridge. Pointing at a tower names it, clicking lights up the windows, and scrolling flies you down Main Street into the sun. Below are a game where you pick a student from blind answers to the common application, a swipeable copy of the real app with sample listings, a wall of social media noise you sweep away, year-round opportunity types, and sections for businesses and schools.">
+<meta name="claude:search" content="The InternSync marketing website in jet black, soft white and flame orange. It opens on a real photograph of the downtown Dallas skyline at dusk with the headline behind the towers. Below are a game where you pick a student from blind answers to the common application, a swipeable copy of the real app with sample listings, a wall of social media noise you sweep away, year-round opportunity types, and sections for businesses and schools.">
 <meta name="description" content="InternSync is a free app for high school students. Fill out one common application, then swipe through internships, scholarships, competitions and programs all year long.">
 <meta property="og:title" content="InternSync | Find your way in">
 <meta property="og:description" content="One common application for internships, scholarships, competitions and more, all year long. Free to download.">
@@ -30,31 +30,26 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 @media (max-width:980px){.bar nav{display:none}}
 
 /* city stages */
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--jet);--sx:50vw;--sy:42svh}
-.sky{position:absolute;inset:0;background:linear-gradient(to bottom,#0a0a0a 0,#0a0a0a calc(var(--sy) - 22svh),#160805 calc(var(--sy) - 6svh),#4a1606 calc(var(--sy) + 9svh),#b3360d calc(var(--sy) + 20svh),#ff4f18 calc(var(--sy) + 28svh))}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--jet)}
+.sky{position:absolute;inset:0;background:linear-gradient(#0a0a0a 30%,#150805 42%,#4a1a09 56%,#a8380f 70%,#ec4c18 82%)}
+.city{position:absolute;left:50%;width:max(100%,150svh);aspect-ratio:3714/1830;translate:-50% 0;top:45svh;transform-origin:44.5% 21%;will-change:transform}
+.city img{display:block;width:100%;height:100%}
+#ball{position:absolute;left:42.9%;top:19%;width:1px;height:1px}
+.stage::after{content:"";position:absolute;inset:66% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.9) 82%);pointer-events:none}
 
-.gl,.gl canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.gl{pointer-events:none}
-.stage::after{content:"";position:absolute;inset:68% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.8) 80%);pointer-events:none}
-.no-gl .stage::after{inset:64% 0 0;background:linear-gradient(transparent,var(--jet) 12%)}
-
-.hero{height:430svh}
-.hero h1{position:absolute;inset:clamp(76px,11svh,120px) 0 auto;text-align:center;font-size:min(23vw,32svh);line-height:.84;will-change:transform}
+.hero{height:330svh}
+.hero h1{position:absolute;inset:clamp(70px,9.4svh,104px) 0 auto;text-align:center;font-size:min(21vw,28.5svh);line-height:.84;will-change:transform}
 .hero h1 span{display:block;white-space:nowrap}
 #intro{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(24px,5svh,52px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
 #intro p{max-width:34ch;text-wrap:balance;font-size:clamp(18px,1.6vw,24px);line-height:1.35;font-weight:500}
 .go{display:flex;gap:12px;flex:none}
 #line{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:9svh;font-size:clamp(50px,9vw,170px);max-width:11ch;opacity:0}
 #line::before{content:"";position:absolute;z-index:-1;inset:-14vw -16vw -30vw -20vw;background:radial-gradient(closest-side,rgba(10,10,10,.92) 45%,transparent)}
-#tag{position:absolute;z-index:3;left:0;top:0;padding:7px 12px 8px;background:var(--soft);color:var(--jet);font-weight:600;font-size:15px;line-height:1;white-space:nowrap;border-radius:3px;opacity:0;transition:opacity .15s;pointer-events:none}#tag.on{opacity:1}#tag::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:18px;background:var(--soft)}
-#hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(clamp(24px,5svh,52px) + 96px);text-align:center;font-size:15px;color:var(--soft);transition:opacity .4s;pointer-events:none}#hint b{font-weight:600}#hint .t{display:none}#hint.gone{opacity:0!important}
-@media (hover:none){#hint .m{display:none}#hint .t{display:inline}}@media (max-width:760px){#hint{text-align:left;left:var(--pad);bottom:calc(clamp(24px,5svh,52px) + 196px)}#hint b{display:none}}
 #front{position:absolute;inset:0;z-index:4;background:var(--soft);clip-path:circle(0)}
-@media (max-width:760px){h2{font-size:17.4vw}.stage::after{inset:64% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.88) 45%)}.hero h1{font-size:min(37vw,21svh)}.hero h1 .w{display:block}#intro{flex-direction:column;align-items:stretch;gap:20px}.go .btn{flex:1;padding:0 12px}.hero{height:360svh}}
+@media (max-width:760px){h2{font-size:17.4vw}.city{width:128svh;top:46svh;left:58%}.stage::after{inset:58% 0 0;background:linear-gradient(transparent,rgba(10,10,10,.94) 50%)}.hero h1{font-size:min(37vw,21svh)}.hero h1 .w{display:block}#intro{flex-direction:column;align-items:stretch;gap:20px}.go .btn{flex:1;padding:0 12px}.hero{height:300svh}}
 @media (prefers-reduced-motion:reduce){.hero{height:100svh}#line,#front{display:none}}
-.no-gl .hero{height:100svh}.no-gl #line,.no-gl #front{display:none}
 #prog{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:var(--flame);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
-.rv{clip-path:inset(0 0 100% 0);transform:translateY(.22em);transition:clip-path 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{clip-path:inset(-10% -5% -12% -5%);transform:none}
+.rv{clip-path:inset(0 0 100% 0);transform:translateY(.22em);transition:clip-path 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{clip-path:inset(-10% -5% -30% -5%);transform:none}
 .up{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.up.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#prog{display:none}.said blockquote span{color:inherit}.said blockquote span.hot{color:var(--flame)}}
 </style>
@@ -74,13 +69,11 @@ h2{font-size:clamp(64px,13.2vw,250px)}
   <div class="stage">
     <div class="sky"></div>
     <h1 id="h1"><span>Find <b class="w">your</b></span><span>way in</span></h1>
-    <div class="gl"></div>
+    <div class="city" id="city"><img src="assets/dallas.webp" srcset="assets/dallas-small.webp 1700w, assets/dallas.webp 2880w" sizes="(max-width:760px) 128vh, 100vw" width="2880" height="1419" alt="The downtown Dallas skyline at dusk, with Reunion Tower lit up in front" fetchpriority="high"><i id="ball"></i></div>
     <div id="intro">
       <p>Internships, scholarships, competitions and programs for high school students, all year long and all in one app.</p>
       <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Google Play</a></div>
     </div>
-    <p id="hint"><b>Downtown Dallas, from across the Trinity.</b> <span class="m">Point at a tower. Click to light it up.</span><span class="t">Tap a tower.</span></p>
-    <div id="tag" aria-hidden="true"></div>
     <p class="huge" id="line">Your first internship is down here</p>
     <div id="front"></div>
   </div>
@@ -88,6 +81,7 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 
 <style>
 .flame{background:var(--soft);color:var(--jet)}
+@media (prefers-reduced-motion:no-preference){.apply{position:relative;z-index:1;margin-top:-72svh;background:linear-gradient(transparent calc(72svh - 3px),var(--soft) calc(72svh - 3px))}}
 .apply{padding:clamp(90px,12vw,190px) var(--pad) clamp(80px,9vw,150px)}
 .apply .why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);margin-top:clamp(36px,5vw,80px);font-size:clamp(19px,1.75vw,27px);line-height:1.4;font-weight:500}
 .apply .why p{max-width:33ch}
@@ -207,17 +201,17 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 .find{padding:clamp(70px,8vw,130px) var(--pad) clamp(90px,10vw,170px)}
 .find h3{font-weight:500;font-size:clamp(19px,1.75vw,27px);padding-bottom:22px}
 .find ul{list-style:none}
-.find li{display:grid;grid-template-columns:1fr minmax(0,25ch);align-items:center;gap:24px;border-top:1px solid #2B2826;padding:clamp(10px,1.1vw,20px) 0 clamp(14px,1.5vw,26px);color:#3A3633;transition:color .3s}
+.find li{display:grid;grid-template-columns:1fr minmax(0,25ch);align-items:center;gap:24px;border-top:1px solid #2B2826;padding:clamp(10px,1.1vw,20px) 0 clamp(14px,1.5vw,26px);color:#7a736c;transition:color .3s}
 .find li:last-child{border-bottom:1px solid #2B2826}
 .find li b{font:900 clamp(54px,11vw,206px)/.86 var(--big);letter-spacing:-.015em;text-transform:uppercase}
-.find li span{color:var(--ash);opacity:0;transition:opacity .3s}
+.find li span{color:var(--ash);opacity:.62;transition:opacity .3s}
 .find li.on{color:var(--flame)}.find li.on span{opacity:1}
 @media (max-width:760px){.find li{grid-template-columns:1fr;gap:4px}.find li b{font-size:16.4vw}.find li span{opacity:1}}
 @media (prefers-reduced-motion:reduce){.find li{color:var(--soft)}.find li span{opacity:1}}
 </style>
 <style>
 .quiet{position:relative;overflow:hidden;background:var(--soft);color:var(--jet)}
-.quiet h2,.quiet>p{position:relative;z-index:1}
+.quiet h2{position:relative;z-index:1}.quiet>p{position:relative;z-index:3}
 #hush{position:relative;z-index:3;margin-top:28px}#hush[hidden]{display:none}
 .noise{position:absolute;inset:0;z-index:2;pointer-events:none}
 .noise span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:14px;background:#161514;border:1px solid #2b2826;color:#d8d2ca;font-size:clamp(15px,1.5vw,23px);font-weight:500;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);will-change:transform}
@@ -244,7 +238,7 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 </section>
 
 <style>
-.said{padding:clamp(80px,10vw,170px) var(--pad);background:var(--jet);color:var(--soft);border-top:1px solid #2B2826}.said blockquote span{color:#3A3633;transition:color .25s}.said blockquote span.on{color:var(--soft)}.said blockquote span.hot.on{color:var(--flame)}.said p{color:var(--ash)}
+.said{padding:clamp(80px,10vw,170px) var(--pad);background:var(--jet);color:var(--soft);border-top:1px solid #2B2826}.said blockquote span{color:#57514c;transition:color .25s}.said blockquote span.on{color:var(--soft)}.said blockquote span.hot.on{color:var(--flame)}.said p{color:var(--ash)}
 .said blockquote{font-size:clamp(70px,15.4vw,290px)}
 .said p{margin-top:30px;font-size:18px;font-weight:500}
 .for{background:var(--soft);color:var(--jet);display:grid;grid-template-columns:1fr 1fr}
@@ -256,7 +250,7 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 @media (max-width:760px){.for{grid-template-columns:1fr}.for>div+div{border-left:0;border-top:1px solid #CFC8BE}}
 </style>
 <section class="flame said" aria-label="App Store review">
-  <blockquote class="huge" id="quote" aria-label="Got my internship within 4 days."><span>“Got</span> <span>my</span> <span>internship</span> <span>within</span> <span class="hot">4</span> <span class="hot">days.”</span></blockquote>
+  <blockquote class="huge" id="quote" aria-label="Got my internship within 4 days."><span>“Got</span> <span>my</span> <span>internship</span> <span>within</span> <span class="hot">4</span> <span class="hot">days.<i style="font-style:normal;margin-left:-.16em">”</i></span></blockquote>
   <p>Tahania Anwar, App Store review</p>
 </section>
 <section class="for" id="for" aria-label="For businesses and schools">
@@ -276,14 +270,14 @@ h2{font-size:clamp(64px,13.2vw,250px)}
 <section class="end" id="get" aria-labelledby="gh">
   <div class="stage">
     <div class="sky"></div>
-    <div class="huge word" aria-hidden="true">InternSync</div>
-    <div class="gl"></div>
+    <div class="huge word" id="word" aria-hidden="true">InternSync</div>
+    <div class="city" id="city2"><img src="assets/dallas.webp" srcset="assets/dallas-small.webp 1700w, assets/dallas.webp 2880w" sizes="(max-width:760px) 128vh, 100vw" width="2880" height="1419" alt="" loading="lazy"></div>
     <div class="cta"><h2 id="gh">Go find yours</h2>
       <div class="go"><a class="btn" href="https://apps.apple.com/us/app/internsync-opportunity-finder/id6755939551" target="_blank" rel="noopener">Get it on the App Store</a><a class="btn line" href="https://play.google.com/store/apps/details?id=com.internsync.app" target="_blank" rel="noopener">Get it on Google Play</a></div></div>
   </div>
 </section>
 </main>
-<footer class="big"><div><a class="brand" href="#top"><img src="assets/logo-cream.png" alt="" width="32" height="56">InternSync</a><p>© 2026 InternSync LLC<br>Frisco, Texas</p></div>
+<footer class="big"><div><a class="brand" href="#top"><img src="assets/logo-cream.png" alt="" width="32" height="56">InternSync</a><p>© 2026 InternSync LLC<br>Frisco, Texas</p><p>Skyline photo: Carol M. Highsmith, Library of Congress</p></div>
 <nav aria-label="Product"><b>Product</b><a href="#apply">How it works</a><a href="#find">What's inside</a><a href="#get">Download</a></nav>
 <nav aria-label="Company"><b>Company</b><a href="businesses.html">For businesses</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
 <nav aria-label="Connect"><b>Connect</b><a href="contact.html">Contact</a><a href="https://www.instagram.com/internsyncofficial/" target="_blank" rel="noopener">Instagram</a><a href="mailto:support@internsync.net">support@internsync.net</a></nav></footer>
@@ -400,11 +394,11 @@ $('mine').onsubmit = e => {
 const quiet = $('quiet'), noise = $('noise'), hush = $('hush');
 const JUNK = ['Thrilled to announce...', 'Humbled and honored', '12,481 followers', 'Agree?', '10 things my dog taught me about sales', 'Congrats on the work anniversary', 'Like  Comment  Repost', "I'm excited to share", 'Thoughts?', 'Sponsored', '47 new notifications', 'People you may know', 'Open to work', 'See who viewed your profile', 'Hustle harder', 'Top voice', 'Repost if you agree', '500+ connections', 'Your post got 3 impressions', 'Promoted'];
 if (!reduce) {
-  const bits = JUNK.map((t, i) => { const el = document.createElement('span'); el.textContent = t; if (i % 3 === 2) el.className = 'n'; noise.append(el); return { el, x: 0, y: 0, vx: 0, vy: 0, r: (i % 5 - 2) * 3, hx: 0, hy: 0, w: 0, h: 0, out: false }; });
+  const cols = innerWidth < 760 ? 2 : 4, bits = JUNK.slice(0, innerWidth < 760 ? 10 : 16).map((t, i) => { const el = document.createElement('span'); el.textContent = t; if (i % 3 === 2) el.className = 'n'; noise.append(el); return { el, x: 0, y: 0, vx: 0, vy: 0, r: (i % 5 - 2) * 3, hx: 0, hy: 0, w: 0, h: 0, out: false }; });
   let W = 0, H = 0, mx = -999, my = -999, cleared = false, live = false, t0 = 0;
   const place = () => {
-    W = quiet.clientWidth; H = quiet.clientHeight;
-    bits.forEach((b, i) => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; const c = i % 4, row = Math.floor(i / 4); b.hx = (c + .5) / 4 * W + ((i * 37) % 90 - 45) - b.w / 2; b.hy = H * (.1 + row * .17) + ((i * 53) % 50 - 25); b.hx = Math.max(8, Math.min(W - b.w - 8, b.hx)); if (!live) { b.x = b.hx; b.y = b.hy; } });
+    W = quiet.clientWidth; H = quiet.clientHeight; const q = $('qh'), zone = q.offsetTop + q.offsetHeight, rowsN = Math.ceil(bits.length / cols);
+    bits.forEach((b, i) => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; const c = i % cols, row = Math.floor(i / cols); b.hx = (c + .5) / cols * W + ((i * 37) % 90 - 45) - b.w / 2; b.hy = 34 + (zone - b.h - 34) * row / (rowsN - 1) + ((i * 53) % 24 - 12); b.hx = Math.max(8, Math.min(W - b.w - 8, b.hx)); if (!live) { b.x = b.hx; b.y = b.hy; } });
   };
   const step = now => {
     if (!live) return; const t = now / 1000; let gone = 0;
@@ -431,6 +425,6 @@ if (!reduce) {
 } else hush.hidden = true;
 }
 </script>
-<script type="module" src="dallas.js"></script>
+<script type="module" src="skyline.js"></script>
 </body>
 </html>
